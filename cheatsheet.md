@@ -21,17 +21,17 @@ plugins:
 | Algorithm | Best For | Patterns | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **HashMap & HashSet** | Fast lookup and membership checks | <span class="pattern-link" data-algo="Seen">Seen</span><span class="pattern-problems"><a href="https://leetcode.com/problems/contains-duplicate/" target="_blank" rel="noopener">#217</a> <a href="https://leetcode.com/problems/longest-consecutive-sequence/" target="_blank" rel="noopener">#128</a></span> | <span class="pattern-link" data-algo="Frequency">Frequency</span><span class="pattern-problems"><a href="https://leetcode.com/problems/valid-anagram/" target="_blank" rel="noopener">#242</a> <a href="https://leetcode.com/problems/group-anagrams/" target="_blank" rel="noopener">#49</a></span> | <span class="pattern-link" data-algo="Complement">Complement</span><span class="pattern-problems"><a href="https://leetcode.com/problems/two-sum/" target="_blank" rel="noopener">#1</a> <a href="https://leetcode.com/problems/subarray-sum-equals-k/" target="_blank" rel="noopener">#560</a></span> |  |
-| **Linked Lists** | Node traversal, cycles, reversal | <span class="pattern-link" data-algo="Linked List Reversal">Reversal</span><span class="pattern-problems"><a href="https://leetcode.com/problems/reverse-linked-list/" target="_blank" rel="noopener">#206</a></span> | <span class="pattern-link" data-algo="Merge Sorted Lists">Merge</span><span class="pattern-problems"><a href="https://leetcode.com/problems/merge-two-sorted-lists/" target="_blank" rel="noopener">#21</a></span> | <span class="pattern-link" data-algo="Fast & Slow Pointers">Fast & Slow</span><span class="pattern-problems"><a href="https://leetcode.com/problems/linked-list-cycle/" target="_blank" rel="noopener">#141</a> <a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/" target="_blank" rel="noopener">#19</a></span> |  |
-| **Stack and Queue** | Valid parentheses, undo operations, parsing nested structures | <span class="pattern-link" data-algo="Matching Brackets">Matching Brackets</span><span class="pattern-problems"><a href="https://leetcode.com/problems/valid-parentheses/" target="_blank" rel="noopener">#20</a></span> | <span class="pattern-link" data-algo="Monotonic Stack">Monotonic Stack</span><span class="pattern-problems"><a href="https://leetcode.com/problems/next-greater-element-i/" target="_blank" rel="noopener">#496</a> <a href="https://leetcode.com/problems/daily-temperatures/" target="_blank" rel="noopener">#739</a></span> |  |  |
-| **Two Pointers** | Sorted arrays, palindromes, pair sums | <span class="pattern-link" data-algo="Opposite Ends">Opposite Ends</span><span class="pattern-problems"><a href="https://leetcode.com/problems/valid-palindrome/" target="_blank" rel="noopener">#125</a> <a href="https://leetcode.com/problems/3sum/" target="_blank" rel="noopener">#15</a></span> | <span class="pattern-link" data-algo="Same Direction">Same Direction</span><span class="pattern-problems"><a href="https://leetcode.com/problems/remove-duplicates-from-sorted-array/" target="_blank" rel="noopener">#26</a> <a href="https://leetcode.com/problems/move-zeroes/" target="_blank" rel="noopener">#283</a></span> |  |  |
-| **Sliding Window** | Contiguous subarray/substring problems | <span class="pattern-link" data-algo="Variable Window">Variable Window</span><span class="pattern-problems"><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" target="_blank" rel="noopener">#3</a> <a href="https://leetcode.com/problems/longest-repeating-character-replacement/" target="_blank" rel="noopener">#424</a></span> | <span class="pattern-link" data-algo="Fixed Window">Fixed Window</span><span class="pattern-problems"><a href="https://leetcode.com/problems/maximum-average-subarray-i/" target="_blank" rel="noopener">#643</a> <a href="https://leetcode.com/problems/permutation-in-string/" target="_blank" rel="noopener">#567</a></span> |  |  |
-| **Binary Search** | Sorted data, finding a target/boundary | <span class="pattern-link" data-algo="Classic Binary Search">Classic</span><span class="pattern-problems"><a href="https://leetcode.com/problems/binary-search/" target="_blank" rel="noopener">#704</a></span> | <span class="pattern-link" data-algo="Rotated Sorted Array">Rotated Array</span><span class="pattern-problems"><a href="https://leetcode.com/problems/search-in-rotated-sorted-array/" target="_blank" rel="noopener">#33</a></span> | <span class="pattern-link" data-algo="Binary Search on Answer">On Answer</span><span class="pattern-problems"><a href="https://leetcode.com/problems/koko-eating-bananas/" target="_blank" rel="noopener">#875</a></span> |  |
+| **Linked Lists** | Cheap insertion and deletion in a sequence | <span class="pattern-link" data-algo="Linked List Reversal">Reversal</span><span class="pattern-problems"><a href="https://leetcode.com/problems/reverse-linked-list/" target="_blank" rel="noopener">#206</a> <a href="https://leetcode.com/problems/reverse-linked-list-ii/" target="_blank" rel="noopener">#92</a></span> | <span class="pattern-link" data-algo="Merge Sorted Lists">Merge</span><span class="pattern-problems"><a href="https://leetcode.com/problems/merge-two-sorted-lists/" target="_blank" rel="noopener">#21</a> <a href="https://leetcode.com/problems/sort-list/" target="_blank" rel="noopener">#148</a></span> | <span class="pattern-link" data-algo="Fast & Slow Pointers">Fast & Slow</span><span class="pattern-problems"><a href="https://leetcode.com/problems/linked-list-cycle/" target="_blank" rel="noopener">#141</a> <a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/" target="_blank" rel="noopener">#19</a></span> |  |
+| **Stack and Queue** | Last-in-first-out (stack) or first-in-first-out (queue) order | <span class="pattern-link" data-algo="Matching Brackets">Matching Brackets</span><span class="pattern-problems"><a href="https://leetcode.com/problems/valid-parentheses/" target="_blank" rel="noopener">#20</a> <a href="https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/" target="_blank" rel="noopener">#1249</a></span> | <span class="pattern-link" data-algo="Monotonic Stack">Monotonic Stack</span><span class="pattern-problems"><a href="https://leetcode.com/problems/next-greater-element-i/" target="_blank" rel="noopener">#496</a> <a href="https://leetcode.com/problems/daily-temperatures/" target="_blank" rel="noopener">#739</a></span> |  |  |
+| **Two Pointers** | Scanning from two positions in one pass | <span class="pattern-link" data-algo="Opposite Ends">Opposite Ends</span><span class="pattern-problems"><a href="https://leetcode.com/problems/valid-palindrome/" target="_blank" rel="noopener">#125</a> <a href="https://leetcode.com/problems/3sum/" target="_blank" rel="noopener">#15</a></span> | <span class="pattern-link" data-algo="Same Direction">Same Direction</span><span class="pattern-problems"><a href="https://leetcode.com/problems/remove-duplicates-from-sorted-array/" target="_blank" rel="noopener">#26</a> <a href="https://leetcode.com/problems/move-zeroes/" target="_blank" rel="noopener">#283</a> <a href="https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/" target="_blank" rel="noopener">#80</a></span> |  |  |
+| **Sliding Window** | Contiguous subarrays and substrings | <span class="pattern-link" data-algo="Variable Window">Variable Window</span><span class="pattern-problems"><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock/" target="_blank" rel="noopener">#121</a> <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" target="_blank" rel="noopener">#3</a> <a href="https://leetcode.com/problems/longest-repeating-character-replacement/" target="_blank" rel="noopener">#424</a></span> | <span class="pattern-link" data-algo="Fixed Window">Fixed Window</span><span class="pattern-problems"><a href="https://leetcode.com/problems/maximum-average-subarray-i/" target="_blank" rel="noopener">#643</a> <a href="https://leetcode.com/problems/permutation-in-string/" target="_blank" rel="noopener">#567</a></span> |  |  |
+| **Binary Search** | Fast search in sorted data | <span class="pattern-link" data-algo="Classic Binary Search">Classic</span><span class="pattern-problems"><a href="https://leetcode.com/problems/binary-search/" target="_blank" rel="noopener">#704</a> <a href="https://leetcode.com/problems/search-a-2d-matrix/" target="_blank" rel="noopener">#74</a></span> | <span class="pattern-link" data-algo="Rotated Sorted Array">Rotated Array</span><span class="pattern-problems"><a href="https://leetcode.com/problems/search-in-rotated-sorted-array/" target="_blank" rel="noopener">#33</a></span> | <span class="pattern-link" data-algo="Binary Search on Answer">On Answer</span><span class="pattern-problems"><a href="https://leetcode.com/problems/sqrtx/" target="_blank" rel="noopener">#69</a> <a href="https://leetcode.com/problems/koko-eating-bananas/" target="_blank" rel="noopener">#875</a></span> |  |
 | **Trees** | Parent–child (hierarchical) data | <span class="pattern-link" data-algo="Tree DFS">DFS</span><span class="pattern-problems"><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/" target="_blank" rel="noopener">#104</a> <a href="https://leetcode.com/problems/invert-binary-tree/" target="_blank" rel="noopener">#226</a> <a href="https://leetcode.com/problems/diameter-of-binary-tree/" target="_blank" rel="noopener">#543</a> <a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/" target="_blank" rel="noopener">#236</a></span> | <span class="pattern-link" data-algo="Tree BFS">BFS</span><span class="pattern-problems"><a href="https://leetcode.com/problems/average-of-levels-in-binary-tree/" target="_blank" rel="noopener">#637</a> <a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank" rel="noopener">#102</a></span> | <span class="pattern-link" data-algo="Binary Search Tree">BST</span><span class="pattern-problems"><a href="https://leetcode.com/problems/search-in-a-binary-search-tree/" target="_blank" rel="noopener">#700</a> <a href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank" rel="noopener">#98</a></span> |  |
-| **Heap & Priority Queue** | "Top K" elements, running median, sorting dynamically | <span class="pattern-link" data-algo="Top K">Top K</span><span class="pattern-problems"><a href="https://leetcode.com/problems/kth-largest-element-in-an-array/" target="_blank" rel="noopener">#215</a> <a href="https://leetcode.com/problems/k-closest-points-to-origin/" target="_blank" rel="noopener">#973</a></span> | <span class="pattern-link" data-algo="Two Heaps">Two Heaps</span><span class="pattern-problems"><a href="https://leetcode.com/problems/find-median-from-data-stream/" target="_blank" rel="noopener">#295</a></span> | <span class="pattern-link" data-algo="K-Way Merge">K-Way Merge</span><span class="pattern-problems"><a href="https://leetcode.com/problems/merge-k-sorted-lists/" target="_blank" rel="noopener">#23</a></span> |  |
-| **Backtracking** | Generating all combinations, permutations, or subsets | <span class="pattern-link" data-algo="Subsets">Subsets</span><span class="pattern-problems"><a href="https://leetcode.com/problems/subsets/" target="_blank" rel="noopener">#78</a></span> | <span class="pattern-link" data-algo="Permutations">Permutations</span><span class="pattern-problems"><a href="https://leetcode.com/problems/permutations/" target="_blank" rel="noopener">#46</a></span> | <span class="pattern-link" data-algo="Combinations">Combinations</span><span class="pattern-problems"><a href="https://leetcode.com/problems/combination-sum/" target="_blank" rel="noopener">#39</a></span> |  |
-| **Graphs** | Connected components, islands, shortest paths, path planning, topological order | <span class="pattern-link" data-algo="Graph DFS / BFS">DFS / BFS</span><span class="pattern-problems"><a href="https://leetcode.com/problems/number-of-islands/" target="_blank" rel="noopener">#200</a> <a href="https://leetcode.com/problems/clone-graph/" target="_blank" rel="noopener">#133</a></span> | <span class="pattern-link" data-algo="Topological Sort">Topological Sort</span><span class="pattern-problems"><a href="https://leetcode.com/problems/course-schedule/" target="_blank" rel="noopener">#207</a></span> | <span class="pattern-link" data-algo="Union Find">Union Find</span><span class="pattern-problems"><a href="https://leetcode.com/problems/redundant-connection/" target="_blank" rel="noopener">#684</a></span> | <span class="pattern-link" data-algo="Dijkstra's Algorithm">Dijkstra / A*</span><span class="pattern-problems"><a href="https://leetcode.com/problems/network-delay-time/" target="_blank" rel="noopener">#743</a> <a href="https://leetcode.com/problems/shortest-path-in-binary-matrix/" target="_blank" rel="noopener">#1091</a></span> |
-| **Dynamic Programming** | Optimization, counting ways, overlapping subproblems | <span class="pattern-link" data-algo="1D DP">1D DP</span><span class="pattern-problems"><a href="https://leetcode.com/problems/climbing-stairs/" target="_blank" rel="noopener">#70</a> <a href="https://leetcode.com/problems/house-robber/" target="_blank" rel="noopener">#198</a></span> | <span class="pattern-link" data-algo="Knapsack">Knapsack</span><span class="pattern-problems"><a href="https://leetcode.com/problems/coin-change/" target="_blank" rel="noopener">#322</a></span> | <span class="pattern-link" data-algo="Longest Increasing Subsequence">LIS</span><span class="pattern-problems"><a href="https://leetcode.com/problems/longest-increasing-subsequence/" target="_blank" rel="noopener">#300</a></span> | <span class="pattern-link" data-algo="2D DP">2D DP</span><span class="pattern-problems"><a href="https://leetcode.com/problems/longest-common-subsequence/" target="_blank" rel="noopener">#1143</a></span> |
-| **Math & Geometry** | Digit manipulation, matrix operations, points and vectors | <span class="pattern-link" data-algo="Digit Manipulation">Digits</span><span class="pattern-problems"><a href="https://leetcode.com/problems/reverse-integer/" target="_blank" rel="noopener">#7</a></span> | <span class="pattern-link" data-algo="Matrix Traversal">Matrix</span><span class="pattern-problems"><a href="https://leetcode.com/problems/rotate-image/" target="_blank" rel="noopener">#48</a></span> | <span class="pattern-link" data-algo="Vectors">Vectors</span><span class="pattern-problems"><a href="https://leetcode.com/problems/check-if-it-is-a-straight-line/" target="_blank" rel="noopener">#1232</a> <a href="https://leetcode.com/problems/valid-square/" target="_blank" rel="noopener">#593</a></span> |  |
+| **Heap & Priority Queue** | Fast access to the smallest (or largest) item | <span class="pattern-link" data-algo="Top K">Top K</span><span class="pattern-problems"><a href="https://leetcode.com/problems/kth-largest-element-in-a-stream/" target="_blank" rel="noopener">#703</a> <a href="https://leetcode.com/problems/kth-largest-element-in-an-array/" target="_blank" rel="noopener">#215</a> <a href="https://leetcode.com/problems/k-closest-points-to-origin/" target="_blank" rel="noopener">#973</a></span> | <span class="pattern-link" data-algo="Two Heaps">Two Heaps</span><span class="pattern-problems"><a href="https://leetcode.com/problems/find-median-from-data-stream/" target="_blank" rel="noopener">#295</a></span> | <span class="pattern-link" data-algo="K-Way Merge">K-Way Merge</span><span class="pattern-problems"><a href="https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/" target="_blank" rel="noopener">#378</a> <a href="https://leetcode.com/problems/merge-k-sorted-lists/" target="_blank" rel="noopener">#23</a></span> |  |
+| **Backtracking** | Trying every choice, then undoing it | <span class="pattern-link" data-algo="Subsets">Subsets</span><span class="pattern-problems"><a href="https://leetcode.com/problems/subsets/" target="_blank" rel="noopener">#78</a></span> | <span class="pattern-link" data-algo="Permutations">Permutations</span><span class="pattern-problems"><a href="https://leetcode.com/problems/permutations/" target="_blank" rel="noopener">#46</a></span> | <span class="pattern-link" data-algo="Combinations">Combinations</span><span class="pattern-problems"><a href="https://leetcode.com/problems/combination-sum/" target="_blank" rel="noopener">#39</a></span> |  |
+| **Graphs** | Nodes connected by edges (networks, grids, maps) | <span class="pattern-link" data-algo="Graph DFS / BFS">DFS / BFS</span><span class="pattern-problems"><a href="https://leetcode.com/problems/find-if-path-exists-in-graph/" target="_blank" rel="noopener">#1971</a> <a href="https://leetcode.com/problems/number-of-islands/" target="_blank" rel="noopener">#200</a> <a href="https://leetcode.com/problems/clone-graph/" target="_blank" rel="noopener">#133</a></span> | <span class="pattern-link" data-algo="Topological Sort">Topological Sort</span><span class="pattern-problems"><a href="https://leetcode.com/problems/course-schedule/" target="_blank" rel="noopener">#207</a></span> | <span class="pattern-link" data-algo="Union Find">Union Find</span><span class="pattern-problems"><a href="https://leetcode.com/problems/redundant-connection/" target="_blank" rel="noopener">#684</a></span> | <span class="pattern-link" data-algo="Dijkstra's Algorithm">Dijkstra / A*</span><span class="pattern-problems"><a href="https://leetcode.com/problems/network-delay-time/" target="_blank" rel="noopener">#743</a> <a href="https://leetcode.com/problems/shortest-path-in-binary-matrix/" target="_blank" rel="noopener">#1091</a></span> |
+| **Dynamic Programming** | Reusing answers to overlapping subproblems | <span class="pattern-link" data-algo="1D DP">1D DP</span><span class="pattern-problems"><a href="https://leetcode.com/problems/climbing-stairs/" target="_blank" rel="noopener">#70</a> <a href="https://leetcode.com/problems/house-robber/" target="_blank" rel="noopener">#198</a></span> | <span class="pattern-link" data-algo="Knapsack">Knapsack</span><span class="pattern-problems"><a href="https://leetcode.com/problems/coin-change/" target="_blank" rel="noopener">#322</a></span> | <span class="pattern-link" data-algo="Longest Increasing Subsequence">LIS</span><span class="pattern-problems"><a href="https://leetcode.com/problems/longest-increasing-subsequence/" target="_blank" rel="noopener">#300</a></span> | <span class="pattern-link" data-algo="2D DP">2D DP</span><span class="pattern-problems"><a href="https://leetcode.com/problems/pascals-triangle/" target="_blank" rel="noopener">#118</a> <a href="https://leetcode.com/problems/longest-common-subsequence/" target="_blank" rel="noopener">#1143</a></span> |
+| **Math & Geometry** | Number, matrix and geometry tricks | <span class="pattern-link" data-algo="Digit Manipulation">Digits</span><span class="pattern-problems"><a href="https://leetcode.com/problems/plus-one/" target="_blank" rel="noopener">#66</a> <a href="https://leetcode.com/problems/reverse-integer/" target="_blank" rel="noopener">#7</a></span> | <span class="pattern-link" data-algo="Matrix Traversal">Matrix</span><span class="pattern-problems"><a href="https://leetcode.com/problems/transpose-matrix/" target="_blank" rel="noopener">#867</a> <a href="https://leetcode.com/problems/rotate-image/" target="_blank" rel="noopener">#48</a></span> | <span class="pattern-link" data-algo="Vectors">Vectors</span><span class="pattern-problems"><a href="https://leetcode.com/problems/check-if-it-is-a-straight-line/" target="_blank" rel="noopener">#1232</a> <a href="https://leetcode.com/problems/valid-square/" target="_blank" rel="noopener">#593</a></span> |  |
 
 ## How to Plan {.solver}
 
@@ -125,12 +125,26 @@ plugins:
 - **Brute force:** Each item
 - **Plan:** <span class="pattern-link" data-algo="Linked Lists">Linked Lists</span> › <span class="pattern-link" data-algo="Linked List Reversal">Reversal</span> → flip each next pointer · O(n)
 
+#### Linked Lists · Reverse Linked List II
+
+- **Data:** Linked list
+- **Limits:** Medium · Constant
+- **Brute force:** Each item
+- **Plan:** <span class="pattern-link" data-algo="Linked Lists">Linked Lists</span> › <span class="pattern-link" data-algo="Linked List Reversal">Reversal</span> → walk to the range, flip its next pointers · O(n)
+
 #### Linked Lists · Merge Two Sorted Lists
 
 - **Data:** Linked list
 - **Limits:** Large · Constant
 - **Brute force:** Each item
 - **Plan:** <span class="pattern-link" data-algo="Linked Lists">Linked Lists</span> › <span class="pattern-link" data-algo="Merge Sorted Lists">Merge</span> → dummy head, always take the smaller node · O(n + m)
+
+#### Linked Lists · Sort List
+
+- **Data:** Linked list
+- **Limits:** Large · Constant
+- **Brute force:** Each item
+- **Plan:** <span class="pattern-link" data-algo="Linked Lists">Linked Lists</span> › <span class="pattern-link" data-algo="Merge Sorted Lists">Merge</span> → split at the middle, sort both halves, merge · O(n log n)
 
 #### Linked Lists · Linked List Cycle
 
@@ -152,6 +166,13 @@ plugins:
 - **Limits:** Large · Linear
 - **Brute force:** Matching
 - **Plan:** <span class="pattern-link" data-algo="Stack and Queue">Stack and Queue</span> › <span class="pattern-link" data-algo="Matching Brackets">Matching Brackets</span> → push opens, pop on the matching close · O(n)
+
+#### Stack · Minimum Remove to Make Valid Parentheses
+
+- **Data:** Array / string
+- **Limits:** Large · Linear
+- **Brute force:** Matching
+- **Plan:** <span class="pattern-link" data-algo="Stack and Queue">Stack and Queue</span> › <span class="pattern-link" data-algo="Matching Brackets">Matching Brackets</span> → stack the indices of open brackets, drop the unmatched ones · O(n)
 
 #### Stack · Next Greater Element I
 
@@ -188,6 +209,13 @@ plugins:
 - **Brute force:** Pairs
 - **Plan:** <span class="pattern-link" data-algo="Two Pointers">Two Pointers</span> › <span class="pattern-link" data-algo="Same Direction">Same Direction</span> → slow pointer writes, fast pointer reads · O(n)
 
+#### Two Pointers · Remove Duplicates from Sorted Array II
+
+- **Data:** Sorted array
+- **Limits:** Large · Constant
+- **Brute force:** Pairs
+- **Plan:** <span class="pattern-link" data-algo="Two Pointers">Two Pointers</span> › <span class="pattern-link" data-algo="Same Direction">Same Direction</span> → slow writes, fast reads, keep at most two of each · O(n)
+
 #### Two Pointers · Move Zeroes
 
 - **Data:** Array / string
@@ -201,6 +229,13 @@ plugins:
 - **Limits:** Large · Linear
 - **Brute force:** Subarrays
 - **Plan:** <span class="pattern-link" data-algo="Sliding Window">Sliding Window</span> › <span class="pattern-link" data-algo="Variable Window">Variable Window</span> → grow right, shrink left on a repeat · O(n)
+
+#### Sliding Window · Best Time to Buy and Sell Stock
+
+- **Data:** Array / string
+- **Limits:** Large · Constant
+- **Brute force:** Subarrays
+- **Plan:** <span class="pattern-link" data-algo="Sliding Window">Sliding Window</span> › <span class="pattern-link" data-algo="Variable Window">Variable Window</span> → keep the lowest price so far, sell today · O(n)
 
 #### Sliding Window · Longest Repeating Character Replacement
 
@@ -230,6 +265,13 @@ plugins:
 - **Brute force:** Each item
 - **Plan:** <span class="pattern-link" data-algo="Binary Search">Binary Search</span> › <span class="pattern-link" data-algo="Classic Binary Search">Classic</span> → halve the range each step · O(log n)
 
+#### Binary Search · Search a 2D Matrix
+
+- **Data:** Sorted array
+- **Limits:** Large · Constant
+- **Brute force:** Each item
+- **Plan:** <span class="pattern-link" data-algo="Binary Search">Binary Search</span> › <span class="pattern-link" data-algo="Classic Binary Search">Classic</span> → treat the matrix as one sorted array · O(log(m·n))
+
 #### Binary Search · Search in Rotated Sorted Array
 
 - **Data:** Sorted array
@@ -243,6 +285,13 @@ plugins:
 - **Limits:** Large · Constant
 - **Brute force:** Each item
 - **Plan:** <span class="pattern-link" data-algo="Binary Search">Binary Search</span> › <span class="pattern-link" data-algo="Binary Search on Answer">On Answer</span> → binary search the speed, check if it finishes in time · O(n log m)
+
+#### Binary Search · Sqrt(x)
+
+- **Data:** Sorted array
+- **Limits:** Large · Constant
+- **Brute force:** Each item
+- **Plan:** <span class="pattern-link" data-algo="Binary Search">Binary Search</span> › <span class="pattern-link" data-algo="Binary Search on Answer">On Answer</span> → largest r with r·r ≤ x · O(log x)
 
 #### Trees · Invert Binary Tree
 
@@ -307,6 +356,13 @@ plugins:
 - **Brute force:** Top k
 - **Plan:** <span class="pattern-link" data-algo="Heap & Priority Queue">Heap & Priority Queue</span> › <span class="pattern-link" data-algo="Top K">Top K</span> → keep a min-heap of size k · O(n log k)
 
+#### Heap · Kth Largest Element in a Stream
+
+- **Data:** Array / string
+- **Limits:** Large · Linear
+- **Brute force:** Top k
+- **Plan:** <span class="pattern-link" data-algo="Heap & Priority Queue">Heap & Priority Queue</span> › <span class="pattern-link" data-algo="Top K">Top K</span> → min-heap of size k, the top is the answer · O(log k) per add
+
 #### Heap · K Closest Points to Origin
 
 - **Data:** Array / string
@@ -327,6 +383,13 @@ plugins:
 - **Limits:** Large · Linear
 - **Brute force:** Top k
 - **Plan:** <span class="pattern-link" data-algo="Heap & Priority Queue">Heap & Priority Queue</span> › <span class="pattern-link" data-algo="K-Way Merge">K-Way Merge</span> → heap of the k heads, pop the smallest · O(n log k)
+
+#### Heap · Kth Smallest Element in a Sorted Matrix
+
+- **Data:** Sorted array
+- **Limits:** Large · Linear
+- **Brute force:** Top k
+- **Plan:** <span class="pattern-link" data-algo="Heap & Priority Queue">Heap & Priority Queue</span> › <span class="pattern-link" data-algo="K-Way Merge">K-Way Merge</span> → heap of row heads, pop k times · O(k log n)
 
 #### Backtracking · Subsets
 
@@ -355,6 +418,13 @@ plugins:
 - **Limits:** Large · Linear
 - **Brute force:** Each item
 - **Plan:** <span class="pattern-link" data-algo="Graphs">Graphs</span> › <span class="pattern-link" data-algo="Graph DFS / BFS">DFS / BFS</span> → flood-fill each new land cell, count the fills · O(m·n)
+
+#### Graphs · Find if Path Exists in Graph
+
+- **Data:** Graph
+- **Limits:** Large · Linear
+- **Brute force:** Each item
+- **Plan:** <span class="pattern-link" data-algo="Graphs">Graphs</span> › <span class="pattern-link" data-algo="Graph DFS / BFS">DFS / BFS</span> → BFS from source, stop at destination · O(V + E)
 
 #### Graphs · Clone Graph
 
@@ -426,12 +496,26 @@ plugins:
 - **Brute force:** Ways / best
 - **Plan:** <span class="pattern-link" data-algo="Dynamic Programming">Dynamic Programming</span> › <span class="pattern-link" data-algo="2D DP">2D DP</span> → match: 1 + diagonal; else max(up, left) · O(m·n)
 
+#### DP · Pascal's Triangle
+
+- **Data:** Number
+- **Limits:** Small · Linear
+- **Brute force:** Ways / best
+- **Plan:** <span class="pattern-link" data-algo="Dynamic Programming">Dynamic Programming</span> › <span class="pattern-link" data-algo="2D DP">2D DP</span> → each value = the two above it · O(n²)
+
 #### Math · Reverse Integer
 
 - **Data:** Number
 - **Limits:** Large · Constant
 - **Brute force:** Math
 - **Plan:** <span class="pattern-link" data-algo="Math & Geometry">Math & Geometry</span> › <span class="pattern-link" data-algo="Digit Manipulation">Digits</span> → pop digits with % 10, push with × 10 · O(log x)
+
+#### Math · Plus One
+
+- **Data:** Number
+- **Limits:** Medium · Constant
+- **Brute force:** Math
+- **Plan:** <span class="pattern-link" data-algo="Math & Geometry">Math & Geometry</span> › <span class="pattern-link" data-algo="Digit Manipulation">Digits</span> → add 1 from the last digit, carry left · O(n)
 
 #### Math · Rotate Image
 
@@ -446,6 +530,13 @@ plugins:
 - **Limits:** Large · Constant
 - **Brute force:** Math
 - **Plan:** <span class="pattern-link" data-algo="Math & Geometry">Math & Geometry</span> › <span class="pattern-link" data-algo="Vectors">Vectors</span> → cross product with the first two points must be 0 · O(n)
+
+#### Math · Transpose Matrix
+
+- **Data:** Graph
+- **Limits:** Small · Linear
+- **Brute force:** Math
+- **Plan:** <span class="pattern-link" data-algo="Math & Geometry">Math & Geometry</span> › <span class="pattern-link" data-algo="Matrix Traversal">Matrix</span> → result[c][r] = matrix[r][c] · O(m·n)
 
 #### Math · Valid Square
 

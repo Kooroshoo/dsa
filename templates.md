@@ -1,8 +1,6 @@
 ## Linked Lists
 
-Efficient insertion and deletion in sequential data.
-
-**Best for:** Node traversal, cycles, reversal.
+**Best for:** Cheap insertion and deletion in a sequence.
 
 ```python
 class ListNode:
@@ -91,19 +89,11 @@ while fast and fast.next:
 
 ## Two Pointers
 
-**Best for:** Sorted arrays, palindromes, pair sums.
+**Best for:** Scanning from two positions in one pass.
 
 **Idea:** Two indices move through the data, so one pass replaces a nested loop ($O(N)$ instead of $O(N^2)$).
 
-```python
-left, right = 0, len(arr) - 1
-
-while left < right:
-    # use arr[left] and arr[right]
-    # then move left forward, right backward, or both
-```
-
-**Note:** The pointers can also start together and move in the same direction.
+**Note:** The pointers can start at opposite ends, or together and move in the same direction.
 
 ## Opposite Ends
 
@@ -117,13 +107,11 @@ while left < right:
 left, right = 0, len(arr) - 1
 
 while left < right:
-    total = arr[left] + arr[right]
-    if total == target:
-        return [left, right]
-    elif total < target:
-        left += 1                       # need a bigger sum
+    ...                                 # use arr[left] and arr[right]
+    if ...:                             # left can't help anymore
+        left += 1
     else:
-        right -= 1                      # need a smaller sum
+        right -= 1
 ```
 
 ## Same Direction
@@ -135,11 +123,11 @@ while left < right:
 **Look for:** "in-place", "remove duplicates", "relative order", "move all", "remove all occurrences"
 
 ```python
-slow = 0                                # next position for a kept element
+slow = 0                                # next position for a kept item
 
-for fast in range(len(arr)):            # fast reads every element
-    if keep(arr[fast]):
-        arr[slow], arr[fast] = arr[fast], arr[slow]   # swap keeps all values (Move Zeroes)
+for fast in range(len(arr)):            # fast reads every item
+    if ...:                             # keep arr[fast]
+        arr[slow], arr[fast] = arr[fast], arr[slow]
         slow += 1
 
 return slow                             # length of the kept part
@@ -147,20 +135,9 @@ return slow                             # length of the kept part
 
 ## Sliding Window
 
-**Best for:** Contiguous subarray/substring problems.
+**Best for:** Contiguous subarrays and substrings.
 
 **Idea:** Keep a window `[left, right]` over the data. Grow it from the right, and shrink it from the left when it breaks a rule.
-
-```python
-left = 0
-
-for right in range(len(arr)):
-    # add arr[right] to the window
-
-    # if needed, remove arr[left] and move left forward
-
-    # window is arr[left:right + 1], size = right - left + 1
-```
 
 ## Variable Window
 
@@ -172,17 +149,13 @@ for right in range(len(arr)):
 
 ```python
 left = 0
-window = {}
-best = 0
 
 for right in range(len(arr)):
-    # add arr[right] to the window
-
-    while invalid(window):
-        # remove arr[left] from the window
+    ...                                 # add arr[right]
+    while ...:                          # window breaks the rule
+        ...                             # remove arr[left]
         left += 1
-
-    best = max(best, right - left + 1)
+    ...                                 # window is arr[left:right + 1]
 ```
 
 ## Fixed Window
@@ -194,12 +167,12 @@ for right in range(len(arr)):
 **Look for:** "length k", "size k", "equal to k", "permutation", "window of size"
 
 ```python
-window = sum(arr[:k])                   # or a count dict for strings
-best = window
-
-for right in range(k, len(arr)):
-    window += arr[right] - arr[right - k]   # add newest, drop oldest
-    best = max(best, window)
+for right in range(len(arr)):
+    ...                                 # add arr[right]
+    if right >= k:
+        ...                             # remove arr[right - k]
+    if right >= k - 1:
+        ...                             # window of size k is full
 ```
 
 ## HashMap & HashSet
@@ -296,7 +269,7 @@ for x in arr:
 
 ## Binary Search
 
-**Best for:** Sorted data, finding a target/boundary.
+**Best for:** Fast search in sorted data.
 
 ```python
 left, right = 0, len(arr) - 1
@@ -304,7 +277,7 @@ left, right = 0, len(arr) - 1
 while left <= right:
     mid = (left + right) // 2
 
-    if go_right(mid):
+    if ...:                             # answer is right of mid
         left = mid + 1                  # search the right half
     else:
         right = mid - 1                 # search the left half
@@ -378,51 +351,35 @@ return -1
 **Look for:** "minimum integer", "speed", "capacity", "within h hours", "minimize the maximum", "least weight capacity"
 
 ```python
-left, right = LOW, HIGH                 # range of possible answers
+left, right = ..., ...                  # range of possible answers
 
 while left < right:
     mid = (left + right) // 2
-    if feasible(mid):
-        right = mid                     # works, try smaller
+    if ...:                             # mid works
+        right = mid                     # try smaller
     else:
-        left = mid + 1                  # fails, go bigger
+        left = mid + 1                  # go bigger
 
 return left                             # smallest value that works
 ```
 
 ## Dynamic Programming
 
-**Best for:** Optimization, counting ways, overlapping subproblems.
+**Best for:** Reusing answers to overlapping subproblems.
 
 ```python
-# Top-down: Recursion + Memoization
-memo = {}
+memo = {}                               # top-down: recursion + memo
 
 def dp(i):
-    if BASE_CASE:
-        return VALUE
-
+    if ...:                             # base case
+        return ...
     if i in memo:
         return memo[i]
-
-    left = dp(i - 1)
-    right = dp(i - 2)
-    memo[i] = RESULT
+    memo[i] = ...                       # from smaller dp(...) calls
     return memo[i]
 ```
 
-```python
-# Bottom-up: Iterative DP
-def dp(n):
-    arr = [0] * (n + 1)
-    arr[0] = VALUE
-    arr[1] = VALUE
-
-    for i in range(2, n + 1):
-        arr[i] = RESULT
-
-    return arr[n]
-```
+**Bottom-up:** fill a `dp` array from the base case up (see 1D DP).
 
 ## 1D DP
 
@@ -434,15 +391,15 @@ def dp(n):
 
 ```python
 dp = [0] * (n + 1)                      # dp[i] = answer for the first i items
-dp[1] = nums[0]
+dp[0], dp[1] = ..., ...                 # base cases
 
 for i in range(2, n + 1):
-    dp[i] = max(dp[i - 1], dp[i - 2] + nums[i - 1])   # skip or take (House Robber)
+    dp[i] = ...                         # from dp[i - 1] and dp[i - 2]
 
 return dp[n]
 ```
 
-**Kadane's (max subarray sum, #53):** `curr = max(num, curr + num)`, then `best = max(best, curr)`.
+**Kadane's (max subarray sum):** `curr = max(num, curr + num)`, then `best = max(best, curr)`.
 
 ## Knapsack
 
@@ -453,16 +410,18 @@ return dp[n]
 **Look for:** "coins", "amount", "make up", "partition", "subset sum", "target sum"
 
 ```python
-dp = [float('inf')] * (amount + 1)      # dp[a] = fewest coins to make a
-dp[0] = 0
+dp = [0] * (target + 1)                 # dp[t] = answer for amount t
+dp[0] = ...                             # base case
 
-for a in range(1, amount + 1):
-    for coin in coins:
-        if coin <= a:
-            dp[a] = min(dp[a], dp[a - coin] + 1)
+for t in range(1, target + 1):
+    for item in items:
+        if item <= t:
+            dp[t] = ...                 # from dp[t - item]
 
-return dp[amount] if dp[amount] != float('inf') else -1
+return dp[target]
 ```
+
+**Coin Change:** start with `inf`, then `dp[t] = min(dp[t], dp[t - coin] + 1)`.
 
 ## Longest Increasing Subsequence
 
@@ -497,13 +456,12 @@ dp = [[0] * (n + 1) for _ in range(m + 1)]  # dp[i][j] = answer for a[:i], b[:j]
 
 for i in range(1, m + 1):
     for j in range(1, n + 1):
-        if a[i - 1] == b[j - 1]:
-            dp[i][j] = dp[i - 1][j - 1] + 1                 # characters match (LCS)
-        else:
-            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])      # skip one character
+        dp[i][j] = ...                  # from dp[i-1][j], dp[i][j-1], dp[i-1][j-1]
 
 return dp[m][n]
 ```
+
+**LCS:** if `a[i-1] == b[j-1]` use `dp[i-1][j-1] + 1`, else `max(dp[i-1][j], dp[i][j-1])`.
 
 **Edit Distance:** on a mismatch use `1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])`.
 
@@ -599,18 +557,19 @@ while node:
 
 ## Backtracking
 
-**Best for:** Generating all combinations, permutations, or subsets.
+**Best for:** Trying every choice, then undoing it.
 
 ```python
-def backtrack(path, choices):
-    if is_solution(path):
-        results.append(path[:])  # Save a copy
-        return
+res = []
 
-    for choice in choices:
-        path.append(choice)            # 1. Choose
-        backtrack(path, next_choices)  # 2. Explore
-        path.pop()                     # 3. Un-choose (backtrack)
+def backtrack(path):
+    if ...:                             # path is complete
+        res.append(path[:])             # save a copy
+        return
+    for choice in ...:                  # choices left
+        path.append(choice)             # choose
+        backtrack(path)                 # explore
+        path.pop()                      # undo
 ```
 
 ## Subsets
@@ -688,64 +647,49 @@ backtrack(0, [], target)
 
 ## Graphs
 
-**Best for:** Connected components, islands, shortest paths, topological order.
+**Best for:** Nodes connected by edges (networks, grids, maps).
 
 ```python
-graph = defaultdict(list)               # adjacency list
+graph = {node: [] for node in range(n)} # adjacency list
 
 for a, b in edges:
     graph[a].append(b)
     graph[b].append(a)                  # skip for directed graphs
 ```
 
-```python
-# DFS
-visited = set()
+## Graph DFS / BFS
 
-def dfs(node):
-    visited.add(node)
-    for nei in graph[node]:
-        if nei not in visited:
-            dfs(nei)
-```
+**Best for:** Islands, connected components, flood fill, or cloning a graph.
+
+**Time:** $O(V + E)$ · **Space:** $O(V)$ (grid: V = rows · cols)
+
+**Look for:** "island", "grid", "flood fill", "clone", "4-directionally", "neighbors", "region", "rotting"
 
 ```python
-# BFS (shortest path in an unweighted graph)
-queue = deque([start])
 visited = {start}
+queue = deque([start])
 
 while queue:
     node = queue.popleft()
+    ...                                 # process node
     for nei in graph[node]:
         if nei not in visited:
             visited.add(nei)
             queue.append(nei)
 ```
 
-## Graph DFS / BFS
+**DFS:** use `queue.pop()` instead of `popleft()`, or recursion. **BFS** also gives the shortest path in steps.
 
-**Best for:** Islands, connected components, flood fill, or cloning a graph.
-
-**Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$ (adjacency list: O(V + E))
-
-**Look for:** "island", "grid", "flood fill", "clone", "4-directionally", "neighbors", "region", "rotting"
+**Grid:** every cell is a node, and its neighbours are the 4 directions:
 
 ```python
-def dfs(r, c):
-    if r < 0 or c < 0 or r >= rows or c >= cols:
-        return
-    if (r, c) in visited or grid[r][c] == "0":
-        return
-    visited.add((r, c))
-    for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
-        dfs(r + dr, c + dc)
-
-for r in range(rows):
-    for c in range(cols):
-        if grid[r][c] == "1" and (r, c) not in visited:
-            dfs(r, c)
-            count += 1                  # found a new island
+for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+    r2, c2 = r + dr, c + dc
+    if 0 <= r2 < rows and 0 <= c2 < cols:
+        ...                             # neighbour (r2, c2)
 ```
+
+**Count islands:** start a new search from every unvisited land cell, and count the starts.
 
 ## Topological Sort
 
@@ -756,7 +700,7 @@ for r in range(rows):
 **Look for:** "prerequisite", "course", "ordering", "dependencies", "schedule"
 
 ```python
-graph = defaultdict(list)
+graph = {node: [] for node in range(n)}
 indegree = [0] * n
 
 for a, b in edges:                      # b must come before a
@@ -811,7 +755,7 @@ def union(a, b):
 **Look for:** "weighted", "travel times", "shortest path", "minimum time", "cheapest", "minimum effort", "signal", "path planning", "clear path"
 
 ```python
-graph = defaultdict(list)
+graph = {node: [] for node in range(n)}
 for u, v, w in edges:
     graph[u].append((v, w))
 
@@ -857,17 +801,17 @@ def traverseLinkedList(head):
 
 ## Heap & Priority Queue
 
-**Best for:** "Top K" elements, running median, sorting dynamically.
+**Best for:** Fast access to the smallest (or largest) item.
 
 ```python
-import heapq
-
 heap = []
-heapq.heappush(heap, value)   # add an item, O(log N)
-smallest = heapq.heappop(heap)  # remove + return smallest, O(log N)
 
-# No max-heap in Python - push negated values to simulate one
+heapq.heappush(heap, x)                 # add, O(log n)
+heapq.heappop(heap)                     # remove the smallest, O(log n)
+heap[0]                                 # peek the smallest
 ```
+
+**Note:** Python only has a min-heap. Push `-x` to get a max-heap.
 
 ## Top K
 
@@ -878,17 +822,15 @@ smallest = heapq.heappop(heap)  # remove + return smallest, O(log N)
 **Look for:** "kth largest", "k closest", "top k", "k most frequent", "kth smallest", "k largest"
 
 ```python
-heap = []
+heap = []                               # the k largest so far
 
 for x in arr:
     heapq.heappush(heap, x)
     if len(heap) > k:
         heapq.heappop(heap)             # drop the smallest
-
-return heap[0]                          # kth largest
 ```
 
-**Tip:** a min-heap of size k keeps the k largest items.
+**Tip:** `heap[0]` is the kth largest. For the k smallest, push `-x`.
 
 ## Two Heaps
 
@@ -941,7 +883,7 @@ return dummy.next
 
 ## Math & Geometry
 
-**Best for:** Digit manipulation, matrix operations, points and vectors.
+**Best for:** Number, matrix and geometry tricks.
 
 ```python
 n % 10                                  # last digit
@@ -966,13 +908,13 @@ int(a / b)                              # divide, truncate toward zero
 **Look for:** "digit", "reverse", "palindrome", "32-bit", "power", "pow", "exponent"
 
 ```python
-res = 0
-
 while n > 0:
     digit = n % 10                      # last digit
-    res = res * 10 + digit              # append it to the result
+    ...                                 # use digit
     n //= 10                            # drop the last digit
 ```
+
+**Reverse:** `res = res * 10 + digit`.
 
 ## Matrix Traversal
 
@@ -983,16 +925,14 @@ while n > 0:
 **Look for:** "matrix", "rotate", "spiral", "90 degrees", "image"
 
 ```python
-# Rotate 90° clockwise: transpose, then reverse each row
 n = len(matrix)
 
-for i in range(n):
+for i in range(n):                      # transpose: swap across the diagonal
     for j in range(i + 1, n):
         matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]
-
-for row in matrix:
-    row.reverse()
 ```
+
+**Rotate 90° clockwise:** transpose, then reverse each row.
 
 ## Vectors
 
@@ -1086,7 +1026,7 @@ def bruteForce(nums):
 
 ## Stack and Queue
 
-**Best for:** Valid parentheses, undo operations, parsing nested structures.
+**Best for:** Last-in-first-out (stack) or first-in-first-out (queue) order.
 
 ```python
 stack = []
@@ -1139,13 +1079,12 @@ return not stack
 **Look for:** "next greater", "next smaller", "previous greater", "warmer", "span", "histogram"
 
 ```python
-res = [0] * len(nums)
 stack = []                              # indices, values decreasing
 
-for i, num in enumerate(nums):
-    while stack and nums[stack[-1]] < num:
+for i, x in enumerate(arr):
+    while stack and arr[stack[-1]] < x:
         j = stack.pop()
-        res[j] = i - j                  # distance to the next greater
+        ...                             # x is the next greater for arr[j]
     stack.append(i)
 ```
 

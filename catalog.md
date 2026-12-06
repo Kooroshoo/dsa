@@ -25,6 +25,7 @@ Add a row to teach it a new problem. **Pattern** must be one of the pattern name
 | 61 | Rotate List | Linked Lists |  |
 | 82 | Remove Duplicates from Sorted List II | Linked Lists |  |
 | 86 | Partition List | Linked Lists |  |
+| 92 | Reverse Linked List II | Linked Lists | Linked List Reversal |
 | 138 | Copy List with Random Pointer | Linked Lists |  |
 | 141 | Linked List Cycle | Linked Lists | Fast & Slow Pointers |
 | 143 | Reorder List | Linked Lists | Fast & Slow Pointers |
@@ -40,6 +41,7 @@ Add a row to teach it a new problem. **Pattern** must be one of the pattern name
 | 224 | Basic Calculator | Stack and Queue | Matching Brackets |
 | 739 | Daily Temperatures | Stack and Queue | Monotonic Stack |
 | 853 | Car Fleet | Stack and Queue | Monotonic Stack |
+| 1249 | Minimum Remove to Make Valid Parentheses | Stack and Queue | Matching Brackets |
 | 11 | Container With Most Water | Two Pointers | Opposite Ends |
 | 15 | 3Sum | Two Pointers | Opposite Ends |
 | 42 | Trapping Rain Water | Two Pointers | Opposite Ends |
@@ -55,6 +57,7 @@ Add a row to teach it a new problem. **Pattern** must be one of the pattern name
 | 567 | Permutation in String | Sliding Window | Fixed Window |
 | 4 | Median of Two Sorted Arrays | Binary Search |  |
 | 33 | Search in Rotated Sorted Array | Binary Search | Rotated Sorted Array |
+| 69 | Sqrt(x) | Binary Search | Binary Search on Answer |
 | 74 | Search a 2D Matrix | Binary Search | Classic Binary Search |
 | 153 | Find Minimum in Rotated Sorted Array | Binary Search | Rotated Sorted Array |
 | 704 | Binary Search | Binary Search | Classic Binary Search |
@@ -91,6 +94,7 @@ Add a row to teach it a new problem. **Pattern** must be one of the pattern name
 | 295 | Find Median from Data Stream | Heap & Priority Queue | Two Heaps |
 | 355 | Design Twitter | Heap & Priority Queue | K-Way Merge |
 | 373 | Find K Pairs with Smallest Sums | Heap & Priority Queue | K-Way Merge |
+| 378 | Kth Smallest Element in a Sorted Matrix | Heap & Priority Queue | K-Way Merge |
 | 502 | IPO | Heap & Priority Queue | Two Heaps |
 | 621 | Task Scheduler | Heap & Priority Queue |  |
 | 703 | Kth Largest Element in a Stream | Heap & Priority Queue | Top K |
@@ -140,6 +144,7 @@ Add a row to teach it a new problem. **Pattern** must be one of the pattern name
 | 91 | Decode Ways | Dynamic Programming | 1D DP |
 | 97 | Interleaving String | Dynamic Programming | 2D DP |
 | 115 | Distinct Subsequences | Dynamic Programming | 2D DP |
+| 118 | Pascal's Triangle | Dynamic Programming | 2D DP |
 | 122 | Best Time to Buy and Sell Stock II | Dynamic Programming | 1D DP |
 | 123 | Best Time to Buy and Sell Stock III | Dynamic Programming | 1D DP |
 | 139 | Word Break | Dynamic Programming | 1D DP |
@@ -181,5 +186,7 @@ Add a row to teach it a new problem. **Pattern** must be one of the pattern name
 | 211 | Design Add and Search Words Data Structure | Trie (Prefix Tree) |  |
 | 212 | Word Search II | Trie (Prefix Tree) |  |
 | 1091 | Shortest Path in Binary Matrix | Graphs | Dijkstra's Algorithm |
+| 1971 | Find if Path Exists in Graph | Graphs | Graph DFS / BFS |
 | 1232 | Check If It Is a Straight Line | Math & Geometry | Vectors |
 | 593 | Valid Square | Math & Geometry | Vectors |
+| 867 | Transpose Matrix | Math & Geometry | Matrix Traversal |
