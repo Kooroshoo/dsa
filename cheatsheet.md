@@ -26,7 +26,7 @@ plugins:
 | **Two Pointers** | Sorted arrays, palindromes, pair sums | <span class="pattern-link" data-algo="Opposite Ends">Opposite Ends</span><span class="pattern-problems"><a href="https://leetcode.com/problems/valid-palindrome/" target="_blank" rel="noopener">#125</a> <a href="https://leetcode.com/problems/3sum/" target="_blank" rel="noopener">#15</a></span> | <span class="pattern-link" data-algo="Same Direction">Same Direction</span><span class="pattern-problems"><a href="https://leetcode.com/problems/remove-duplicates-from-sorted-array/" target="_blank" rel="noopener">#26</a> <a href="https://leetcode.com/problems/move-zeroes/" target="_blank" rel="noopener">#283</a></span> |  |  |
 | **Sliding Window** | Contiguous subarray/substring problems | <span class="pattern-link" data-algo="Variable Window">Variable Window</span><span class="pattern-problems"><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" target="_blank" rel="noopener">#3</a> <a href="https://leetcode.com/problems/longest-repeating-character-replacement/" target="_blank" rel="noopener">#424</a></span> | <span class="pattern-link" data-algo="Fixed Window">Fixed Window</span><span class="pattern-problems"><a href="https://leetcode.com/problems/maximum-average-subarray-i/" target="_blank" rel="noopener">#643</a> <a href="https://leetcode.com/problems/permutation-in-string/" target="_blank" rel="noopener">#567</a></span> |  |  |
 | **Binary Search** | Sorted data, finding a target/boundary | <span class="pattern-link" data-algo="Classic Binary Search">Classic</span><span class="pattern-problems"><a href="https://leetcode.com/problems/binary-search/" target="_blank" rel="noopener">#704</a></span> | <span class="pattern-link" data-algo="Rotated Sorted Array">Rotated Array</span><span class="pattern-problems"><a href="https://leetcode.com/problems/search-in-rotated-sorted-array/" target="_blank" rel="noopener">#33</a></span> | <span class="pattern-link" data-algo="Binary Search on Answer">On Answer</span><span class="pattern-problems"><a href="https://leetcode.com/problems/koko-eating-bananas/" target="_blank" rel="noopener">#875</a></span> |  |
-| **Trees** | Parent–child (hierarchical) data | <span class="pattern-link" data-algo="Tree DFS">DFS</span><span class="pattern-problems"><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/" target="_blank" rel="noopener">#104</a> <a href="https://leetcode.com/problems/invert-binary-tree/" target="_blank" rel="noopener">#226</a></span> | <span class="pattern-link" data-algo="Tree BFS">BFS</span><span class="pattern-problems"><a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank" rel="noopener">#102</a></span> | <span class="pattern-link" data-algo="Binary Search Tree">BST</span><span class="pattern-problems"><a href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank" rel="noopener">#98</a></span> |  |
+| **Trees** | Parent–child (hierarchical) data | <span class="pattern-link" data-algo="Tree DFS">DFS</span><span class="pattern-problems"><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/" target="_blank" rel="noopener">#104</a> <a href="https://leetcode.com/problems/invert-binary-tree/" target="_blank" rel="noopener">#226</a> <a href="https://leetcode.com/problems/diameter-of-binary-tree/" target="_blank" rel="noopener">#543</a> <a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/" target="_blank" rel="noopener">#236</a></span> | <span class="pattern-link" data-algo="Tree BFS">BFS</span><span class="pattern-problems"><a href="https://leetcode.com/problems/average-of-levels-in-binary-tree/" target="_blank" rel="noopener">#637</a> <a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank" rel="noopener">#102</a></span> | <span class="pattern-link" data-algo="Binary Search Tree">BST</span><span class="pattern-problems"><a href="https://leetcode.com/problems/search-in-a-binary-search-tree/" target="_blank" rel="noopener">#700</a> <a href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank" rel="noopener">#98</a></span> |  |
 | **Heap & Priority Queue** | "Top K" elements, running median, sorting dynamically | <span class="pattern-link" data-algo="Top K">Top K</span><span class="pattern-problems"><a href="https://leetcode.com/problems/kth-largest-element-in-an-array/" target="_blank" rel="noopener">#215</a> <a href="https://leetcode.com/problems/k-closest-points-to-origin/" target="_blank" rel="noopener">#973</a></span> | <span class="pattern-link" data-algo="Two Heaps">Two Heaps</span><span class="pattern-problems"><a href="https://leetcode.com/problems/find-median-from-data-stream/" target="_blank" rel="noopener">#295</a></span> | <span class="pattern-link" data-algo="K-Way Merge">K-Way Merge</span><span class="pattern-problems"><a href="https://leetcode.com/problems/merge-k-sorted-lists/" target="_blank" rel="noopener">#23</a></span> |  |
 | **Backtracking** | Generating all combinations, permutations, or subsets | <span class="pattern-link" data-algo="Subsets">Subsets</span><span class="pattern-problems"><a href="https://leetcode.com/problems/subsets/" target="_blank" rel="noopener">#78</a></span> | <span class="pattern-link" data-algo="Permutations">Permutations</span><span class="pattern-problems"><a href="https://leetcode.com/problems/permutations/" target="_blank" rel="noopener">#46</a></span> | <span class="pattern-link" data-algo="Combinations">Combinations</span><span class="pattern-problems"><a href="https://leetcode.com/problems/combination-sum/" target="_blank" rel="noopener">#39</a></span> |  |
 | **Graphs** | Connected components, islands, shortest paths, path planning, topological order | <span class="pattern-link" data-algo="Graph DFS / BFS">DFS / BFS</span><span class="pattern-problems"><a href="https://leetcode.com/problems/number-of-islands/" target="_blank" rel="noopener">#200</a> <a href="https://leetcode.com/problems/clone-graph/" target="_blank" rel="noopener">#133</a></span> | <span class="pattern-link" data-algo="Topological Sort">Topological Sort</span><span class="pattern-problems"><a href="https://leetcode.com/problems/course-schedule/" target="_blank" rel="noopener">#207</a></span> | <span class="pattern-link" data-algo="Union Find">Union Find</span><span class="pattern-problems"><a href="https://leetcode.com/problems/redundant-connection/" target="_blank" rel="noopener">#684</a></span> | <span class="pattern-link" data-algo="Dijkstra's Algorithm">Dijkstra / A*</span><span class="pattern-problems"><a href="https://leetcode.com/problems/network-delay-time/" target="_blank" rel="noopener">#743</a> <a href="https://leetcode.com/problems/shortest-path-in-binary-matrix/" target="_blank" rel="noopener">#1091</a></span> |
@@ -271,6 +271,34 @@ plugins:
 - **Limits:** Large · Linear
 - **Brute force:** Each item
 - **Plan:** <span class="pattern-link" data-algo="Trees">Trees</span> › <span class="pattern-link" data-algo="Binary Search Tree">BST</span> → pass down min and max for each node · O(n)
+
+#### Trees · Diameter of Binary Tree
+
+- **Data:** Tree
+- **Limits:** Large · Linear
+- **Brute force:** Each item
+- **Plan:** <span class="pattern-link" data-algo="Trees">Trees</span> › <span class="pattern-link" data-algo="Tree DFS">DFS</span> → longest path through each node = left depth + right depth · O(n)
+
+#### Trees · Lowest Common Ancestor of a Binary Tree
+
+- **Data:** Tree
+- **Limits:** Large · Linear
+- **Brute force:** Each item
+- **Plan:** <span class="pattern-link" data-algo="Trees">Trees</span> › <span class="pattern-link" data-algo="Tree DFS">DFS</span> → return the node where p and q are found on different sides · O(n)
+
+#### Trees · Average of Levels in Binary Tree
+
+- **Data:** Tree
+- **Limits:** Large · Linear
+- **Brute force:** Each item
+- **Plan:** <span class="pattern-link" data-algo="Trees">Trees</span> › <span class="pattern-link" data-algo="Tree BFS">BFS</span> → queue, average each level · O(n)
+
+#### Trees · Search in a Binary Search Tree
+
+- **Data:** Tree
+- **Limits:** Large · Linear
+- **Brute force:** Each item
+- **Plan:** <span class="pattern-link" data-algo="Trees">Trees</span> › <span class="pattern-link" data-algo="Binary Search Tree">BST</span> → go left if smaller, right if larger · O(h)
 
 #### Heap · Kth Largest Element in an Array
 

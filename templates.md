@@ -561,40 +561,38 @@ def dfs(node):
 
 ```python
 if not root:
-    return []
+    return ...
 
 queue = deque([root])
-levels = []
 
 while queue:
-    level = []
-    for _ in range(len(queue)):         # process one level
+    for _ in range(len(queue)):         # one level
         node = queue.popleft()
-        level.append(node.val)
+        ...                             # process node
         if node.left:
             queue.append(node.left)
         if node.right:
             queue.append(node.right)
-    levels.append(level)
 ```
 
 ## Binary Search Tree
 
 **Best for:** Using the left < node < right ordering.
 
-**Time:** $O(n)$ · **Space:** $O(h)$ (search/insert: O(h))
+**Time:** $O(h)$ · **Space:** $O(1)$ (h = tree height)
 
 **Look for:** "binary search tree", "bst", "kth smallest", "valid bst"
 
 ```python
-def valid(node, low, high):
-    if not node:
-        return True
-    if not (low < node.val < high):
-        return False
-    return valid(node.left, low, node.val) and valid(node.right, node.val, high)
+node = root
 
-valid(root, float('-inf'), float('inf'))
+while node:
+    if target < node.val:
+        node = node.left
+    elif target > node.val:
+        node = node.right
+    else:
+        ...                             # found
 ```
 
 **Tip:** an in-order traversal of a BST visits values in sorted order.

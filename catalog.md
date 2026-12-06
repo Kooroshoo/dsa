@@ -83,6 +83,8 @@ Add a row to teach it a new problem. **Pattern** must be one of the pattern name
 | 530 | Minimum Absolute Difference in BST | Trees | Binary Search Tree |
 | 543 | Diameter of Binary Tree | Trees | Tree DFS |
 | 572 | Subtree of Another Tree | Trees | Tree DFS |
+| 637 | Average of Levels in Binary Tree | Trees | Tree BFS |
+| 700 | Search in a Binary Search Tree | Trees | Binary Search Tree |
 | 1448 | Count Good Nodes in Binary Tree | Trees | Tree DFS |
 | 23 | Merge k Sorted Lists | Heap & Priority Queue | K-Way Merge |
 | 215 | Kth Largest Element in an Array | Heap & Priority Queue | Top K |
