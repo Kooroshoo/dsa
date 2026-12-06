@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const escapeRegex = str => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     
     // Core Data Dictionaries
-    let templates = {}, algoPatterns = {}, patternSignals = {}, knownProblems = [], dictionaries = { step2: {}, step3: {}, step4: {}, space: {}, master: {} };
+    let templates = {}, templateTitles = {}, algoPatterns = {}, patternSignals = {}, knownProblems = [], dictionaries = { step2: {}, step3: {}, step4: {}, space: {}, master: {} };
 
     // --- INITIALIZATION ---
     Promise.all([
@@ -53,9 +53,12 @@ document.addEventListener('DOMContentLoaded', () => {
             (note ? `<span class="cx-note">${note}</span>` : '') + `</div>`;
         text.split(/^##\s+/m).filter(b => b.trim()).forEach(block => {
             const lines = block.split('\n');
+            // "## DP :: Dynamic Programming": short key used everywhere, full name shown as the popup title
+            const [key, title] = lines[0].split('::').map(s => s.trim());
+            if (title) templateTitles[key] = title;
             const lookFor = block.match(/^\*\*Look for:\*\* (.+)$/m);
-            if (lookFor) patternSignals[lines[0].trim()] = [...lookFor[1].matchAll(/"([^"]+)"/g)].map(m => m[1].toLowerCase());
-            templates[lines[0].trim()] = marked.parse(lines.slice(1).join('\n').replace(/^\*\*Look for:\*\*.*\r?\n?/m, '').trim().replace(complexityRe, badges));
+            if (lookFor) patternSignals[key] = [...lookFor[1].matchAll(/"([^"]+)"/g)].map(m => m[1].toLowerCase());
+            templates[key] = marked.parse(lines.slice(1).join('\n').replace(/^\*\*Look for:\*\*.*\r?\n?/m, '').trim().replace(complexityRe, badges));
         });
     }
 
@@ -111,7 +114,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         const cell = row.querySelector('td:first-child');
                         const targetEl = cell.querySelector('strong') || cell;
                         let algoName = targetEl.textContent.trim();
-                        if (algoName.includes('Heap')) algoName = 'Heap & Priority Queue';
                         targetEl.classList.add('table-algo-link');
                         targetEl.setAttribute('data-algo', algoName);
                         if (isAlgorithmsTable) {
@@ -199,37 +201,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const SLOW = {            // what each brute force costs (1 = n, 1.5 = n log n, 2 = n², 3 = 2ⁿ), and how to say it
         'Each item': [1, 'one loop'], 'Pairs': [2, 'every pair (n²)'], 'Subarrays': [2, 'every range (n²)'], 'Best sum': [2, 'every range (n²)'],
         'Subsets': [3, 'every combination (2ⁿ)'], 'Ways / best': [3, 'every choice (2ⁿ)'], 'Top k': [1.5, 'sorting everything (n log n)'],
-        'Matching': [2, 'scanning for each partner (n²)'], 'Math': [1, 'the long way'] };
+        'Matching': [2, 'scanning for each partner (n²)'], 'Every route': [3, 'every route (exponential)'] };
     const SIZE = { Small: [3, 'n ≤ 20'], Medium: [2, 'n ≤ 10³'], Large: [1.5, 'n > 10³'] };   // the costliest brute force each size allows
     const BY_GIVEN = {        // when one loop is enough, the input decides the tool
-        Number: ['Math & Geometry', 'work digit by digit', 'O(log n)', 'O(1)'], 'Array / string': ['HashMap & HashSet', 'one pass with a hash map', 'O(n)', 'O(n)'],
-        'Sorted array': ['Binary Search', 'sorted → halve the range each step', 'O(log n)', 'O(1)'], 'Linked list': ['Linked Lists', 'walk the pointers', 'O(n)', 'O(1)'],
-        Tree: ['Trees', 'recurse left and right', 'O(n)', 'O(h)'], Graph: ['Graphs', 'visit neighbours, mark visited', 'O(V + E)', 'O(V)'],
-        'Stack / queue': ['Stack and Queue', 'push and pop', 'O(1) per step', 'O(n)'] };
+        Number: ['Binary Search', ['Binary Search on Answer'], 'guess the answer, check it', 'O(log n)', 'O(1)'],
+        'Array / string': ['Hash Map', null, 'one pass with a hash map', 'O(n)', 'O(n)'],
+        'Sorted array': ['Binary Search', null, 'sorted → halve the range each step', 'O(log n)', 'O(1)'],
+        'Linked list': ['Two Pointers', ['Linked List Reversal', 'Fast & Slow Pointers'], 'walk the pointers', 'O(n)', 'O(1)'],
+        Tree: ['DFS', ['Tree DFS'], 'recurse left and right', 'O(n)', 'O(h)'],
+        Graph: ['DFS', ['Grid DFS'], 'visit neighbours, mark visited', 'O(V + E)', 'O(V)'],
+        'Stack / queue': ['Stack', null, 'push and pop', 'O(1) per step', 'O(n)'] };
 
     function planFor({ given, memory, slow }) {
         const p = (algo, patterns, reason, time, space) => ({ algo, patterns, reason, time, space });
         const inPlace = memory === 'Constant';
         switch (slow) {
-            case 'Each item': { const [algo, reason, time, space] = BY_GIVEN[given]; return p(algo, null, reason, time, space); }
+            case 'Each item': return p(...BY_GIVEN[given]);
             case 'Pairs':
-                if (given === 'Tree') return p('Trees', ['Tree DFS'], 'compare the trees node by node', 'O(n · m)', 'O(h)');
-                if (given === 'Linked list') return p('Linked Lists', ['Fast & Slow Pointers'], 'walk two pointers along the lists', 'O(n)', 'O(1)');
+                if (given === 'Tree') return p('DFS', ['Tree DFS'], 'compare the trees node by node', 'O(n · m)', 'O(h)');
+                if (given === 'Linked list') return p('Two Pointers', ['Fast & Slow Pointers'], 'walk two pointers along the lists', 'O(n)', 'O(1)');
                 if (given === 'Sorted array' || inPlace)
                     return p('Two Pointers', ['Opposite Ends', 'Same Direction'], (given === 'Sorted array' ? 'sorted' : 'no extra memory') + ' → walk two pointers', 'O(n)', 'O(1)');
-                return p('HashMap & HashSet', ['Seen', 'Frequency', 'Complement'], 'not sorted, extra memory OK → store what you have seen', 'O(n)', 'O(n)');
-            case 'Subarrays': return p('Sliding Window', ['Variable Window', 'Fixed Window'], 'slide one window instead', 'O(n)', 'O(k)');
-            case 'Best sum': return p('Dynamic Programming', ['1D DP'], 'extend the sum or restart at each item', 'O(n)', 'O(1)');
-            case 'Subsets': return p('Backtracking', ['Subsets', 'Permutations', 'Combinations'], 'you must list them all → choose, explore, undo', 'O(2ⁿ)', 'O(n)');
+                return p('Hash Map', ['Seen', 'Frequency', 'Complement'], 'not sorted, extra memory OK → store what you have seen', 'O(n)', 'O(n)');
+            case 'Subarrays': return p('Two Pointers', ['Sliding Window'], 'slide one window instead', 'O(n)', 'O(k)');
+            case 'Best sum': return p('DP', ['1D DP'], 'extend the sum or restart at each item', 'O(n)', 'O(1)');
+            case 'Subsets': return p('DFS', ['Backtracking'], 'you must list them all → choose, explore, undo', 'O(2ⁿ)', 'O(n)');
             case 'Ways / best':
-                return p('Dynamic Programming', given === 'Graph' ? ['2D DP'] : ['1D DP', 'Knapsack', 'Longest Increasing Subsequence', '2D DP'],
+                return p('DP', given === 'Graph' ? ['2D DP'] : ['1D DP', '2D DP'],
                     'the same sub-answers repeat → remember them', given === 'Graph' ? 'O(m · n)' : 'O(n) to O(n²)', 'O(n)');
             case 'Top k':
-                if (given === 'Tree') return p('Trees', ['Binary Search Tree'], 'a BST is already sorted → walk it in order', 'O(h + k)', 'O(h)');
-                if (given === 'Linked list') return p('Heap & Priority Queue', ['K-Way Merge'], 'keep the list heads in a heap', 'O(n log k)', 'O(k)');
-                return p('Heap & Priority Queue', ['Top K', 'Two Heaps', 'K-Way Merge'], 'keep only the best k in a heap', 'O(n log k)', 'O(k)');
-            case 'Matching': return p('Stack and Queue', ['Matching Brackets', 'Monotonic Stack'], 'keep waiting items on a stack', 'O(n)', 'O(n)');
-            case 'Math': return p('Math & Geometry', ['Digit Manipulation', 'Matrix Traversal', 'Vectors'], 'use % 10, bit tricks, index math or vector maths', 'O(log n) or O(n)', 'O(1)');
+                if (given === 'Tree') return p('DFS', ['Tree DFS'], 'a BST is already sorted → walk it in order', 'O(h + k)', 'O(h)');
+                return p('Heap', ['Top K'], 'keep only the best k in a heap', 'O(n log k)', 'O(k)');
+            case 'Matching': return p('Stack', ['Matching Brackets', 'Monotonic Stack'], 'keep waiting items on a stack', 'O(n)', 'O(n)');
+            case 'Every route':
+                if (given === 'Tree') return p('BFS', ['BFS Traversal'], 'a queue visits one level at a time', 'O(n)', 'O(w)');
+                return p('BFS', ['BFS Traversal'], 'a queue explores the nearest first', 'O(V + E)', 'O(V)');
         }
     }
 
@@ -520,7 +526,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.addEventListener('click', (e) => {
             if (e.target.classList.contains('algo-tag') || e.target.classList.contains('table-algo-link') || e.target.classList.contains('pattern-link')) {
                 const algo = e.target.getAttribute('data-algo');
-                DOM.modalTitle.innerText = algo;
+                DOM.modalTitle.innerText = templateTitles[algo] || algo;
                 DOM.modalBody.innerHTML = templates[algo] || `<p><em>No template found for "${algo}". Add it to templates.md!</em></p>`;
                 DOM.modalOverlay.classList.remove('hidden');
                 if (typeof Prism !== 'undefined') Prism.highlightAllUnder(DOM.modalBody);

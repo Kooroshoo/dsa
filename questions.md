@@ -1,4 +1,4 @@
-## HashMap & HashSet
+## Hash Map
 
 ### First Unique Character in a String
 Given a string s, find the first non-repeating character in it and return its index. If it does not exist, return -1.
@@ -49,109 +49,6 @@ Constraints: `1 <= nums.length <= 2 * 10^4`
 ```text
 Input: nums = [1, 1, 1], k = 2
 Output: 2
-```
-
-## Linked Lists
-
-### Remove Duplicates from Sorted List
-Given the head of a sorted linked list, delete all duplicates such that each element appears only once. Return the linked list sorted as well.
-Constraints: `0 <= node count <= 300`
-
-**Example:**
-```text
-Input: 1 -> 1 -> 2
-Output: 1 -> 2
-```
-
-### Palindrome Linked List
-Given the head of a singly linked list, return true if it is a palindrome or false otherwise.
-Constraints: `1 <= node count <= 10^5`
-
-**Example:**
-```text
-Input: 1 -> 2 -> 2 -> 1
-Output: true
-```
-
-### Intersection of Two Linked Lists
-Given the heads of two singly linked-lists headA and headB, return the node at which the two lists intersect. If the two linked lists have no intersection at all, return null.
-Constraints: `1 <= m, n <= 3 * 10^4`
-
-**Example:**
-```text
-Input: listA = [4, 1, 8, 4, 5], listB = [5, 6, 1, 8, 4, 5]
-Output: Intersected at node 8
-```
-
-### Add Two Numbers
-Given two non-empty linked lists representing two non-negative integers with the digits stored in reverse order and each node containing a single digit, add the two numbers and return as a linked list.
-Constraints: `1 <= node count <= 100`
-
-**Example:**
-```text
-Input (2 -> 4 -> 3) + (5 -> 6 -> 4) 
-Output 7 -> 0 -> 8 
-342 + 465 = 807
-```
-
-### Reorder List
-You are given the head of a singly linked-list. The list can be represented as: L0 → L1 → … → Ln - 1 → Ln. Reorder the list to be on the following form: L0 → Ln → L1 → Ln - 1 → L2 → Ln - 2 → …
-Constraints: `1 <= node count <= 5 * 10^4`
-
-**Example:**
-```text
-Input: 1 -> 2 -> 3 -> 4
-Output: 1 -> 4 -> 2 -> 3
-```
-
-## Stack and Queue
-
-### Implement Queue using Stacks
-Implement a first in first out (FIFO) queue using only two stacks. The implemented queue should support all the functions of a normal queue (push, peek, pop, and empty).
-Constraints: `1 <= x <= 9, at most 100 calls`
-
-**Example:**
-```text
-push(1), push(2), peek() -> 1, pop() -> 1, empty() -> false
-```
-
-### Min Stack
-Design a stack that supports push, pop, top, and retrieving the minimum element in constant time.
-Constraints: `at most 3 * 10^4 calls`
-
-**Example:**
-```text
-push(-2), push(0), push(-3), getMin() -> -3, pop(), top() -> 0, getMin() -> -2
-```
-
-### Simplify Path
-You are given an absolute path for a Unix-style file system, which always begins with a slash '/'. Your task is to transform this absolute path into its simplified canonical path. A single period '.' represents the current directory. A double period '..' represents the previous/parent directory.
-Constraints: `1 <= path.length <= 3000`
-
-**Example:**
-```text
-Input: path = "/home//foo/"
-Output: "/home/foo"
-```
-
-### Decode String
-Given an encoded string, return its decoded string. The encoding rule is: k[encoded_string], where the encoded_string inside the square brackets is being repeated exactly k times.
-Constraints: `1 <= s.length <= 30`
-
-**Example:**
-```text
-Input: s = "3[a]2[bc]"
-Output: "aaabcbc"
-```
-
-### Asteroid Collision
-We are given an array asteroids of integers representing asteroids in a row. For each asteroid, the absolute value represents its size, and the sign represents its direction. Find out the state of the asteroids after all collisions. If two asteroids meet, the smaller one will explode.
-Constraints: `2 <= asteroids.length <= 10^4`
-
-**Example:**
-```text
-Input: asteroids = [5, 10, -5]
-Output: [5, 10]
 ```
 
 ## Two Pointers
@@ -211,8 +108,6 @@ A solution set is:
 ]
 ```
 
-## Sliding Window
-
 ### Contains Duplicate II
 Given an integer array nums and an integer k, return true if there are two distinct indices i and j in the array such that nums[i] == nums[j] and abs(i - j) <= k.
 Constraints: `1 <= nums.length <= 10^5`
@@ -262,6 +157,68 @@ Constraints: `1 <= s.length, p.length <= 3 * 10^4`
 ```text
 Input: s = "cbaebabacd", p = "abc"
 Output: [0, 6]
+```
+
+### Remove Duplicates from Sorted List
+Given the head of a sorted linked list, delete all duplicates such that each element appears only once. Return the linked list sorted as well.
+Constraints: `0 <= node count <= 300`
+
+**Example:**
+```text
+Input: 1 -> 1 -> 2
+Output: 1 -> 2
+```
+
+### Palindrome Linked List
+Given the head of a singly linked list, return true if it is a palindrome or false otherwise.
+Constraints: `1 <= node count <= 10^5`
+
+**Example:**
+```text
+Input: 1 -> 2 -> 2 -> 1
+Output: true
+```
+
+### Intersection of Two Linked Lists
+Given the heads of two singly linked-lists headA and headB, return the node at which the two lists intersect. If the two linked lists have no intersection at all, return null.
+Constraints: `1 <= m, n <= 3 * 10^4`
+
+**Example:**
+```text
+Input: listA = [4, 1, 8, 4, 5], listB = [5, 6, 1, 8, 4, 5]
+Output: Intersected at node 8
+```
+
+### Add Two Numbers
+Given two non-empty linked lists representing two non-negative integers with the digits stored in reverse order and each node containing a single digit, add the two numbers and return as a linked list.
+Constraints: `1 <= node count <= 100`
+
+**Example:**
+```text
+Input (2 -> 4 -> 3) + (5 -> 6 -> 4) 
+Output 7 -> 0 -> 8 
+342 + 465 = 807
+```
+
+### Reorder List
+You are given the head of a singly linked-list. The list can be represented as: L0 → L1 → … → Ln - 1 → Ln. Reorder the list to be on the following form: L0 → Ln → L1 → Ln - 1 → L2 → Ln - 2 → …
+Constraints: `1 <= node count <= 5 * 10^4`
+
+**Example:**
+```text
+Input: 1 -> 2 -> 3 -> 4
+Output: 1 -> 4 -> 2 -> 3
+```
+
+### Happy Number
+Write an algorithm to determine if a number n is happy. A happy number is a number defined by the following process: Starting with any positive integer, replace the number by the sum of the squares of its digits. Repeat the process until the number equals 1, or it loops endlessly in a cycle which does not include 1.
+Constraints: `1 <= n <= 2^31 - 1`
+
+**Example:**
+```text
+Input: n = 19
+Output: true
+Explanation: 1^2 + 9^2 = 82 -> 68 -> 100 -> 1
 ```
 
 ## Binary Search
@@ -317,7 +274,57 @@ nums2 = [2]
 The median is 2.0
 ```
 
-## Trees
+## Stack
+
+### Implement Queue using Stacks
+Implement a first in first out (FIFO) queue using only two stacks. The implemented queue should support all the functions of a normal queue (push, peek, pop, and empty).
+Constraints: `1 <= x <= 9, at most 100 calls`
+
+**Example:**
+```text
+push(1), push(2), peek() -> 1, pop() -> 1, empty() -> false
+```
+
+### Min Stack
+Design a stack that supports push, pop, top, and retrieving the minimum element in constant time.
+Constraints: `at most 3 * 10^4 calls`
+
+**Example:**
+```text
+push(-2), push(0), push(-3), getMin() -> -3, pop(), top() -> 0, getMin() -> -2
+```
+
+### Simplify Path
+You are given an absolute path for a Unix-style file system, which always begins with a slash '/'. Your task is to transform this absolute path into its simplified canonical path. A single period '.' represents the current directory. A double period '..' represents the previous/parent directory.
+Constraints: `1 <= path.length <= 3000`
+
+**Example:**
+```text
+Input: path = "/home//foo/"
+Output: "/home/foo"
+```
+
+### Decode String
+Given an encoded string, return its decoded string. The encoding rule is: k[encoded_string], where the encoded_string inside the square brackets is being repeated exactly k times.
+Constraints: `1 <= s.length <= 30`
+
+**Example:**
+```text
+Input: s = "3[a]2[bc]"
+Output: "aaabcbc"
+```
+
+### Asteroid Collision
+We are given an array asteroids of integers representing asteroids in a row. For each asteroid, the absolute value represents its size, and the sign represents its direction. Find out the state of the asteroids after all collisions. If two asteroids meet, the smaller one will explode.
+Constraints: `2 <= asteroids.length <= 10^4`
+
+**Example:**
+```text
+Input: asteroids = [5, 10, -5]
+Output: [5, 10]
+```
+
+## DFS
 
 ### Diameter of Binary Tree
 Given the root of a binary tree, return the length of the diameter of the tree. The diameter of a binary tree is the length of the longest path between any two nodes in a tree.
@@ -369,59 +376,25 @@ Input: root = [6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], p = 2, q = 8
 Output: 6
 ```
 
-## Heap & Priority Queue
-
-### Last Stone Weight
-You are given an array of integers stones where stones[i] is the weight of the ith stone. We are playing a game with the stones. On each turn, we choose the heaviest two stones and smash them together. At the end of the game, there is at most one stone left. Return the weight of the last remaining stone.
-Constraints: `1 <= stones.length <= 30`
+### Max Area of Island
+You are given an m x n binary matrix grid. An island is a group of 1's (representing land) connected 4-directionally (horizontal or vertical). The area of an island is the number of cells with a value 1 in the island. Return the maximum area of an island in grid.
+Constraints: `1 <= m, n <= 50`
 
 **Example:**
 ```text
-Input: stones = [2, 7, 4, 1, 8, 1]
-Output: 1
+Input: grid = [[0, 0, 1, 0], [0, 1, 1, 0], [0, 0, 1, 0]]
+Output: 4
 ```
 
-### Sort Characters By Frequency
-Given a string s, sort it in decreasing order based on the frequency of the characters. The frequency of a character is the number of times it appears in the string. Return the sorted string.
-Constraints: `1 <= s.length <= 5 * 10^5`
+### Number of Provinces
+There are n cities. Some of them are connected, while some are not. If city a is connected directly with city b, and city b is connected directly with city c, then city a is connected indirectly with city c. A province is a group of directly or indirectly connected cities. Given an n x n matrix isConnected, return the total number of provinces.
+Constraints: `1 <= n <= 200`
 
 **Example:**
 ```text
-Input: s = "tree"
-Output: "eert"
+Input: isConnected = [[1,1,0],[1,1,0],[0,0,1]]
+Output: 2
 ```
-
-### Reorganize String
-Given a string s, rearrange the characters of s so that any two adjacent characters are not the same. Return any possible rearrangement of s or return "" if not possible.
-Constraints: `1 <= s.length <= 500`
-
-**Example:**
-```text
-Input: s = "aab"
-Output: "aba"
-```
-
-### Task Scheduler
-You are given an array of CPU tasks, each labeled with a letter from A to Z, and a number n. Each CPU interval can be idle or allow the completion of one task. Tasks can be completed in any order, but there is a constraint: there has to be a gap of at least n intervals between two tasks with the same label. Return the minimum number of CPU intervals required to complete all tasks.
-Constraints: `1 <= tasks.length <= 10^4`
-
-**Example:**
-```text
-Input: tasks = ["A", "A", "A", "B", "B", "B"], n = 2
-Output: 8
-```
-
-### Design Twitter
-Design a simplified version of Twitter where users can post tweets, follow/unfollow another user, and is able to see the 10 most recent tweets in the user's news feed.
-Constraints: `1 <= userId <= 500`
-
-**Example:**
-```text
-postTweet(1, 5), getNewsFeed(1) -> [5]
-follow(1, 2), postTweet(2, 6), getNewsFeed(1) -> [6, 5]
-```
-
-## Backtracking
 
 ### Combinations
 Given two integers n and k, return all possible combinations of k numbers chosen from the range [1, n].
@@ -479,17 +452,7 @@ Input: board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "
 Output: true
 ```
 
-## Graphs
-
-### Max Area of Island
-You are given an m x n binary matrix grid. An island is a group of 1's (representing land) connected 4-directionally (horizontal or vertical). The area of an island is the number of cells with a value 1 in the island. Return the maximum area of an island in grid.
-Constraints: `1 <= m, n <= 50`
-
-**Example:**
-```text
-Input: grid = [[0, 0, 1, 0], [0, 1, 1, 0], [0, 0, 1, 0]]
-Output: 4
-```
+## BFS
 
 ### Rotting Oranges
 You are given an m x n grid where each cell can have one of three values: 0 representing an empty cell, 1 representing a fresh orange, or 2 representing a rotten orange. Every minute, any fresh orange that is 4-directionally adjacent to a rotten orange becomes rotten. Return the minimum number of minutes that must elapse until no cell has a fresh orange.
@@ -499,16 +462,6 @@ Constraints: `1 <= m, n <= 10`
 ```text
 Input: grid = [[2, 1, 1], [1, 1, 0], [0, 1, 1]]
 Output: 4
-```
-
-### Number of Provinces
-There are n cities. Some of them are connected, while some are not. If city a is connected directly with city b, and city b is connected directly with city c, then city a is connected indirectly with city c. A province is a group of directly or indirectly connected cities. Given an n x n matrix isConnected, return the total number of provinces.
-Constraints: `1 <= n <= 200`
-
-**Example:**
-```text
-Input: isConnected = [[1,1,0],[1,1,0],[0,0,1]]
-Output: 2
 ```
 
 ### Course Schedule II
@@ -531,7 +484,59 @@ Input: heights = [[1,2,2],[3,8,2],[5,3,5]]
 Output: 2
 ```
 
-## Dynamic Programming
+## Heap
+
+### Last Stone Weight
+You are given an array of integers stones where stones[i] is the weight of the ith stone. We are playing a game with the stones. On each turn, we choose the heaviest two stones and smash them together. At the end of the game, there is at most one stone left. Return the weight of the last remaining stone.
+Constraints: `1 <= stones.length <= 30`
+
+**Example:**
+```text
+Input: stones = [2, 7, 4, 1, 8, 1]
+Output: 1
+```
+
+### Sort Characters By Frequency
+Given a string s, sort it in decreasing order based on the frequency of the characters. The frequency of a character is the number of times it appears in the string. Return the sorted string.
+Constraints: `1 <= s.length <= 5 * 10^5`
+
+**Example:**
+```text
+Input: s = "tree"
+Output: "eert"
+```
+
+### Reorganize String
+Given a string s, rearrange the characters of s so that any two adjacent characters are not the same. Return any possible rearrangement of s or return "" if not possible.
+Constraints: `1 <= s.length <= 500`
+
+**Example:**
+```text
+Input: s = "aab"
+Output: "aba"
+```
+
+### Task Scheduler
+You are given an array of CPU tasks, each labeled with a letter from A to Z, and a number n. Each CPU interval can be idle or allow the completion of one task. Tasks can be completed in any order, but there is a constraint: there has to be a gap of at least n intervals between two tasks with the same label. Return the minimum number of CPU intervals required to complete all tasks.
+Constraints: `1 <= tasks.length <= 10^4`
+
+**Example:**
+```text
+Input: tasks = ["A", "A", "A", "B", "B", "B"], n = 2
+Output: 8
+```
+
+### Design Twitter
+Design a simplified version of Twitter where users can post tweets, follow/unfollow another user, and is able to see the 10 most recent tweets in the user's news feed.
+Constraints: `1 <= userId <= 500`
+
+**Example:**
+```text
+postTweet(1, 5), getNewsFeed(1) -> [5]
+follow(1, 2), postTweet(2, 6), getNewsFeed(1) -> [6, 5]
+```
+
+## DP
 
 ### Min Cost Climbing Stairs
 You are given an integer array cost where cost[i] is the cost of ith step on a staircase. Once you pay the cost, you can either climb one or two steps. You can either start from the step with index 0, or the step with index 1. Return the minimum cost to reach the top of the floor.
@@ -582,57 +587,4 @@ Constraints: `1 <= s.length <= 1000`
 Input: "babad" 
 Output: "bab" 
 Note: "aba" is also a valid answer 
-```
-
-## Math & Geometry
-
-### Plus One
-You are given a large integer represented as an integer array digits, where each digits[i] is the ith digit of the integer. Increment the large integer by one and return the resulting array of digits.
-Constraints: `1 <= digits.length <= 100`
-
-**Example:**
-```text
-Input: digits = [1, 2, 3]
-Output: [1, 2, 4]
-```
-
-### Power of Three
-Given an integer n, return true if it is a power of three. Otherwise, return false. An integer n is a power of three, if there exists an integer x such that n == 3^x.
-Constraints: `-2^31 <= n <= 2^31 - 1`
-
-**Example:**
-```text
-Input: n = 27
-Output: true
-```
-
-### Happy Number
-Write an algorithm to determine if a number n is happy. A happy number is a number defined by the following process: Starting with any positive integer, replace the number by the sum of the squares of its digits. Repeat the process until the number equals 1, or it loops endlessly in a cycle which does not include 1.
-Constraints: `1 <= n <= 2^31 - 1`
-
-**Example:**
-```text
-Input: n = 19
-Output: true
-Explanation: 1^2 + 9^2 = 82 -> 68 -> 100 -> 1
-```
-
-### Spiral Matrix
-Given an m x n matrix, return all elements of the matrix in spiral order.
-Constraints: `1 <= m, n <= 10`
-
-**Example:**
-```text
-Input: matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
-Output: [1, 2, 3, 6, 9, 8, 7, 4, 5]
-```
-
-### Set Matrix Zeroes
-Given an m x n integer matrix, if an element is 0, set its entire row and column to 0's. You must do it in place.
-Constraints: `1 <= m, n <= 200`
-
-**Example:**
-```text
-Input: matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]
-Output: [[1, 0, 1], [0, 0, 0], [1, 0, 1]]
 ```
