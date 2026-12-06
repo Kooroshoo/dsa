@@ -509,7 +509,7 @@ return dp[m][n]
 
 ## Trees
 
-**Best for:** Hierarchical data, paths, level order.
+**Best for:** Parent–child (hierarchical) data.
 
 ```python
 class TreeNode:
@@ -517,17 +517,6 @@ class TreeNode:
         self.val = val
         self.left = left
         self.right = right
-```
-
-```python
-def traverse(node):
-    if not node:
-        return
-    # pre-order: process node here
-    traverse(node.left)
-    # in-order: process node here (sorted order in a BST)
-    traverse(node.right)
-    # post-order: process node here
 ```
 
 ## Tree DFS
@@ -541,12 +530,25 @@ def traverse(node):
 ```python
 def dfs(node):
     if not node:
-        return 0
+        return ...                      # empty tree
 
     left = dfs(node.left)
     right = dfs(node.right)
 
-    return 1 + max(left, right)         # combine children (e.g. max depth)
+    return ...                          # combine node, left, right
+```
+
+**Tip:** where you use the node decides the visit order:
+
+```python
+def dfs(node):
+    if not node:
+        return
+    print(node.val)                     # node first (pre-order)
+    dfs(node.left)
+    print(node.val)                     # left, node, right (in-order)
+    dfs(node.right)
+    print(node.val)                     # children first (post-order)
 ```
 
 ## Tree BFS
