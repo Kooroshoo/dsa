@@ -35,8 +35,6 @@ for value in hashset:                   # iterate
 
 **Time:** $O(n)$ · **Space:** $O(n)$
 
-**Look for:** "duplicate", "appears at least twice", "distinct", "contains duplicate", "consecutive", "exists", "unsorted"
-
 ```python
 seen = set()
 
@@ -51,8 +49,6 @@ for x in arr:
 **Best for:** Counting how many of each item, or grouping items that share a key.
 
 **Time:** $O(n)$ · **Space:** $O(k)$ (k = distinct values)
-
-**Look for:** "anagram", "frequency", "most frequent", "group", "non-repeating", "count", "letters", "used once", "characters"
 
 ```python
 count = {}                              # key -> count
@@ -77,8 +73,6 @@ for x in arr:
 
 **Time:** $O(n)$ · **Space:** $O(n)$
 
-**Look for:** "pair of indices", "indices i and j", "indices of the two numbers", "sum equals", "equals k"
-
 ```python
 seen = {}                               # key -> index or count
 
@@ -102,8 +96,6 @@ for x in arr:
 
 **Time:** $O(n)$ · **Space:** $O(1)$
 
-**Look for:** "palindrome", "sorted", "most water", "container", "triplets", "pair", "already sorted", "trap", "reverses", "closest", "quadruplets", "target"
-
 ```python
 left, right = 0, len(arr) - 1
 
@@ -123,8 +115,6 @@ while left < right:
 
 **Time:** $O(n)$ · **Space:** $O(1)$
 
-**Look for:** "in-place", "remove duplicates", "relative order", "move all", "remove all occurrences"
-
 ```python
 slow = 0
 
@@ -141,8 +131,6 @@ return slow
 **Best for:** Longest, shortest or fixed-size contiguous subarrays and substrings.
 
 **Time:** $O(n)$ · **Space:** $O(k)$ (k = items in the window)
-
-**Look for:** "longest substring", "longest", "shortest", "minimal length", "at most k", "without repeating", "length k", "size k", "equal to k", "permutation", "window of size"
 
 ```python
 left = 0
@@ -161,8 +149,6 @@ for right in range(len(arr)):
 
 **Time:** $O(n)$ · **Space:** $O(1)$
 
-**Look for:** "reverse", "reversed", "linked list"
-
 ```python
 prev, curr = None, head
 
@@ -180,8 +166,6 @@ return prev
 **Best for:** Finding a cycle or the middle of a linked list.
 
 **Time:** $O(n)$ · **Space:** $O(1)$
-
-**Look for:** "cycle", "middle", "from the end", "nth node", "palindrome", "reorder", "linked list"
 
 ```python
 slow = fast = head
@@ -217,8 +201,6 @@ while left <= right:
 
 **Time:** $O(\log n)$ · **Space:** $O(1)$
 
-**Look for:** "target", "search", "first and last position", "starting and ending position", "insert position", "guess", "pick", "rotated", "pivot", "rotated sorted"
-
 ```python
 left, right = 0, len(arr) - 1
 
@@ -241,8 +223,6 @@ return -1
 **Best for:** "Smallest/largest value that works" when a guess can be checked quickly.
 
 **Time:** $O(n \log R)$ · **Space:** $O(1)$ (R = range of answers, each check is O(n))
-
-**Look for:** "minimum integer", "speed", "capacity", "within h hours", "minimize the maximum", "least weight capacity"
 
 ```python
 left, right = ..., ...                  # range of possible answers
@@ -276,8 +256,6 @@ not stack                               # is empty
 
 **Time:** $O(n)$ · **Space:** $O(n)$
 
-**Look for:** "parentheses", "brackets", "well-formed", "expression", "evaluate", "calculator", "reverse polish notation"
-
 ```python
 pairs = {')': '(', ']': '[', '}': '{'}
 stack = []
@@ -297,8 +275,6 @@ return not stack
 **Best for:** Next greater/smaller element, or "how many days until warmer".
 
 **Time:** $O(n)$ · **Space:** $O(n)$ (each index is pushed and popped once)
-
-**Look for:** "next greater", "next smaller", "previous greater", "warmer", "span", "histogram"
 
 ```python
 stack = []                              # indices, values decreasing
@@ -333,8 +309,6 @@ def dfs(node):
 
 **Time:** $O(n)$ · **Space:** $O(h)$ (h = tree height)
 
-**Look for:** "depth", "invert", "same", "identical", "path", "diameter", "balanced", "subtree", "binary search tree", "bst", "kth smallest", "valid bst"
-
 ```python
 def dfs(node):
     if not node:
@@ -365,8 +339,6 @@ def dfs(node):
 
 **Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$
 
-**Look for:** "island", "grid", "flood fill", "4-directionally", "region", "connected components", "province", "neighbors"
-
 ```python
 def dfs(r, c):
     if not (0 <= r < rows and 0 <= c < cols) or (r, c) in visited:
@@ -385,8 +357,6 @@ def dfs(r, c):
 **Best for:** Generating every subset, permutation or combination.
 
 **Time:** $O(n \cdot 2^n)$ · **Space:** $O(n)$ (recursion depth)
-
-**Look for:** "subset", "power set", "permutation", "all possible orderings", "combination", "sum to target", "k numbers", "chosen"
 
 ```python
 res = []
@@ -417,8 +387,6 @@ queue.popleft()
 **Best for:** Level-order traversal, or the fewest steps in a grid or graph.
 
 **Time:** $O(V + E)$ · **Space:** $O(V)$ (tree: O(w), w = widest level)
-
-**Look for:** "level order", "level by level", "level", "right side", "top to bottom", "shortest path", "fewest", "minimum number of steps", "nearest", "rotting", "clear path", "transformation sequence", "path exists"
 
 ```python
 queue = deque([start])
@@ -453,8 +421,6 @@ heap[0]                                 # peek the smallest
 **Best for:** The k largest, smallest, closest or most frequent items.
 
 **Time:** $O(n \log k)$ · **Space:** $O(k)$
-
-**Look for:** "kth largest", "k closest", "top k", "k most frequent", "kth smallest", "k largest", "median", "middle value", "merge k", "k sorted", "k linked-list", "k linked list", "most recent", "news feed", "feed"
 
 ```python
 heap = []                               # the k largest so far
@@ -491,8 +457,6 @@ def dp(i):
 
 **Time:** $O(n)$ · **Space:** $O(n)$ (O(1) keeping only the last two values)
 
-**Look for:** "climb", "staircase", "rob", "houses", "largest sum", "maximum subarray", "decode", "steps", "segmented", "dictionary", "increasing subsequence", "longest increasing", "subsequence", "coins", "amount", "make up", "partition", "subset sum", "target sum"
-
 ```python
 dp = [0] * (n + 1)                      # dp[i] = answer for the first i items
 dp[0], dp[1] = ..., ...                 # base cases
@@ -509,8 +473,6 @@ return dp[n]
 
 **Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$ (O(n) keeping only the previous row)
 
-**Look for:** "common subsequence", "edit distance", "operations", "grid", "unique paths", "word1"
-
 ```python
 m, n = len(a), len(b)
 dp = [[0] * (n + 1) for _ in range(m + 1)]  # dp[i][j] = answer for a[:i], b[:j]
@@ -523,27 +485,3 @@ return dp[m][n]
 ```
 
 **Unique Paths:** `dp[r][c] = dp[r - 1][c] + dp[r][c - 1]`.
-
-## Structure Traversal (See Step 2)
-
-**Best for:** No known pattern matched: a plain pass over the input is often enough.
-
-```python
-for x in arr:
-    ...                                 # process x
-
-curr = head
-while curr:
-    ...                                 # process curr.val
-    curr = curr.next
-```
-
-## Ad-Hoc / Brute Force
-
-**Best for:** Small inputs ($n \le 100$) with no clear pattern: try every option.
-
-```python
-for i in range(n):
-    for j in range(i + 1, n):
-        ...                             # check arr[i] and arr[j]
-```
