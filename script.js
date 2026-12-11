@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
             case 'Matching': return p('Stack', ['Matching Brackets', 'Monotonic Stack'], 'keep waiting items on a stack', 'O(n)', 'O(n)');
             case 'Every route':
                 if (given === 'Tree') return p('BFS', ['Tree BFS'], 'a queue visits one level at a time', 'O(n)', 'O(w)');
-                return p('BFS', ['Grid BFS', 'Graph BFS'], 'a queue explores the nearest first', 'O(V + E)', 'O(V)');
+                return p('BFS', ['Graph BFS', 'Grid BFS'], 'a queue explores the nearest first', 'O(V + E)', 'O(V)');
         }
     }
 
