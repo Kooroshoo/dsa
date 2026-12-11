@@ -327,26 +327,18 @@ def dfs(node):
 ```python
 def dfs(node):
     if not node:
-        return ...                      # empty tree
+        return ...
 
+    # print(node.val)                   # pre-order: node first
     left = dfs(node.left)
+    # print(node.val)                   # in-order: left, node, right
     right = dfs(node.right)
+    # print(node.val)                   # post-order: children first
 
-    return ...                          # combine node, left, right
+    return ...                          # result for this subtree
 ```
 
-**Visit order:** where you use the node decides the order:
-
-```python
-def dfs(node):
-    if not node:
-        return
-    print(node.val)                     # node first (pre-order)
-    dfs(node.left)
-    print(node.val)                     # left, node, right (in-order)
-    dfs(node.right)
-    print(node.val)                     # children first (post-order)
-```
+**Note:** No `visited` set needed: a tree has no cycles.
 
 ## Grid DFS :: Grid Depth-First Search
 
