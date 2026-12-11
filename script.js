@@ -204,8 +204,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 return p('Heap', ['Top K'], 'keep only the best k in a heap', 'O(n log k)', 'O(k)');
             case 'Matching': return p('Stack', ['Matching Brackets', 'Monotonic Stack'], 'keep waiting items on a stack', 'O(n)', 'O(n)');
             case 'Every route':
-                if (given === 'Tree') return p('BFS', ['BFS Traversal'], 'a queue visits one level at a time', 'O(n)', 'O(w)');
-                return p('BFS', ['BFS Traversal'], 'a queue explores the nearest first', 'O(V + E)', 'O(V)');
+                if (given === 'Tree') return p('BFS', ['Tree BFS'], 'a queue visits one level at a time', 'O(n)', 'O(w)');
+                return p('BFS', ['Grid BFS', 'Graph BFS'], 'a queue explores the nearest first', 'O(V + E)', 'O(V)');
         }
     }
 

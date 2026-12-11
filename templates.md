@@ -409,29 +409,86 @@ backtrack(0, [])
 
 ```python
 queue = deque([start])                  # from collections import deque
+visited = {start}
 
-queue.append(x)
-queue.popleft()
+while queue:
+    node = queue.popleft()
+    ...                                 # do something with node
+
+    for neighbour in ...:               # nodes next to this one
+        if neighbour not in visited:
+            visited.add(neighbour)
+            queue.append(neighbour)
 ```
 
-## BFS Traversal :: Breadth-First Traversal
+## Tree BFS :: Tree Breadth-First Search
 
-**Best for:** Level-order traversal, or the fewest steps in a grid or graph.
+**Best for:** Level-order traversal.
 
-**Time:** $O(V + E)$ · **Space:** $O(V)$ (tree: O(w), w = widest level)
+**Time:** $O(n)$ · **Space:** $O(w)$ (w = widest level)
 
 ```python
-queue = deque([start])
-visited = {start}
+queue = deque([root])
 
 while queue:
     for _ in range(len(queue)):         # one level
         node = queue.popleft()
-        ...                             # process node
-        for nei in ...:                 # children or neighbours
-            if nei not in visited:
-                visited.add(nei)
-                queue.append(nei)
+        ...                             # do something with node
+
+        if node.left:
+            queue.append(node.left)
+        if node.right:
+            queue.append(node.right)
+```
+
+## Grid BFS :: Grid Breadth-First Search
+
+**Best for:** Fewest steps on a grid.
+
+**Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$
+
+```python
+queue = deque([start])
+visited = {start}
+steps = 0
+
+while queue:
+    for _ in range(len(queue)):         # cells at this distance
+        r, c = queue.popleft()
+        ...                             # reached the goal? return steps
+
+        for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < rows and 0 <= nc < cols and (nr, nc) not in visited:
+                visited.add((nr, nc))
+                queue.append((nr, nc))
+    steps += 1
+```
+
+## Graph BFS :: Graph Breadth-First Search
+
+**Best for:** Fewest steps between nodes in a graph.
+
+**Time:** $O(V + E)$ · **Space:** $O(V + E)$
+
+```python
+graph = {node: [] for node in range(n)}
+
+for a, b in edges:
+    graph[a].append(b)
+    graph[b].append(a)                  # skip for directed graphs
+
+queue = deque([start])
+visited = {start}
+
+while queue:
+    node = queue.popleft()
+    ...                                 # do something with node
+
+    for neighbour in graph[node]:
+        if neighbour not in visited:
+            visited.add(neighbour)
+            queue.append(neighbour)
 ```
 
 ## Heap
