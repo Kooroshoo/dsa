@@ -288,7 +288,7 @@ for i, x in enumerate(arr):
 
 ## DFS :: Depth-First Search
 
-**Best for:** Exploring everything, one path at a time.
+**Best for:** Exploring one path at a time.
 
 ```python
 visited = set()
@@ -398,7 +398,7 @@ backtrack(0, [])
 
 ## BFS :: Breadth-First Search
 
-**Best for:** Exploring everything, one level at a time.
+**Best for:** Exploring one level at a time.
 
 ```python
 queue = deque([start])                  # from collections import deque
