@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Sorted array': ['Binary Search', null, 'sorted → halve the range each step', 'O(log n)', 'O(1)'],
         'Linked list': ['Two Pointers', ['Linked List Reversal', 'Fast & Slow Pointers'], 'walk the pointers', 'O(n)', 'O(1)'],
         Tree: ['DFS', ['Tree DFS'], 'recurse left and right', 'O(n)', 'O(h)'],
-        Graph: ['DFS', ['Grid DFS'], 'visit neighbours, mark visited', 'O(V + E)', 'O(V)'],
+        Graph: ['DFS', ['Grid DFS', 'Graph DFS'], 'visit neighbours, mark visited', 'O(V + E)', 'O(V)'],
         'Stack / queue': ['Stack', null, 'push and pop', 'O(1) per step', 'O(n)'] };
 
     function planFor({ given, memory, slow }) {

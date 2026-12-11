@@ -288,7 +288,7 @@ for i, x in enumerate(arr):
 
 ## DFS :: Depth-First Search
 
-**Best for:** Exploring every path.
+**Best for:** Exploring everything, one path at a time.
 
 ```python
 visited = set()
@@ -352,6 +352,31 @@ def dfs(r, c):
 
 **Count islands:** call `dfs` from every unvisited land cell, and count the calls.
 
+## Graph DFS :: Graph Depth-First Search
+
+**Best for:** Paths and connected groups in a graph.
+
+**Time:** $O(V + E)$ · **Space:** $O(V + E)$
+
+```python
+graph = {node: [] for node in range(n)}
+
+for a, b in edges:
+    graph[a].append(b)
+    graph[b].append(a)                  # skip for directed graphs
+
+visited = set()
+
+def dfs(node):
+    if node in visited:
+        return
+    visited.add(node)
+    for nei in graph[node]:
+        dfs(nei)
+```
+
+**Count groups:** call `dfs` from every unvisited node, and count the calls.
+
 ## Backtracking
 
 **Best for:** Generating every subset, permutation or combination.
@@ -373,7 +398,7 @@ backtrack(0, [])
 
 ## BFS :: Breadth-First Search
 
-**Best for:** Shortest paths, level by level.
+**Best for:** Exploring everything, one level at a time.
 
 ```python
 queue = deque([start])                  # from collections import deque
