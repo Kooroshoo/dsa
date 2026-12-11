@@ -291,17 +291,32 @@ for i, x in enumerate(arr):
 **Best for:** Exploring one path at a time.
 
 ```python
+visited = {start}
+stack = [start]
+
+while stack:
+    node = stack.pop()
+    ...                                 # do something with node
+
+    for neighbour in ...:               # nodes next to this one
+        if neighbour not in visited:
+            visited.add(neighbour)
+            stack.append(neighbour)
+```
+
+```python
 visited = set()
 
 def dfs(node):
-    if ...:                             # empty, out of bounds or visited
-        return
     visited.add(node)
-    for nxt in ...:                     # children or neighbours
-        dfs(nxt)
+    ...                                 # do something with node
+
+    for neighbour in ...:               # nodes next to this one
+        if neighbour not in visited:
+            dfs(neighbour)
 ```
 
-**Note:** Trees, grids and backtracking all use this same recursion.
+**Note:** Recursion is more common.
 
 ## Tree DFS :: Tree Depth-First Search
 
