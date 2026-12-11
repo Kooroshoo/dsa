@@ -6,7 +6,7 @@
     --theme-hover: #D9732A;
     --link-color: color-mix(in srgb, var(--theme-color) 90%, black);
     
-    --bg-body: #f8fafc;          
+    --bg-body: #ffffff;          
     --card-bg: #ffffff;
     --text-main: #334155;        
     --text-muted: #64748b;       
@@ -28,59 +28,12 @@ body {
 }
 
 /* --- Layout & Header --- */
-.header-section {
-    padding: 4rem 1rem;
-    text-align: center;
-    color: #1e293b;
-    background-color: var(--theme-color);
-    box-shadow: var(--shadow-md);
-}
-.header-content { max-width: 800px; margin: 0 auto; }
-.header-section h1 { font-size: 3rem; margin: 0 0 0.5rem; font-weight: 700; letter-spacing: -0.02em; }
-.header-section p { font-size: 1.15rem; opacity: 0.9; margin: 0; font-weight: 300; }
+.header-section { padding: 2.5rem 0; text-align: center; color: #1e293b; background-color: var(--theme-color); }
+.header-content { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.header-section h1 { font-size: 2.25rem; margin: 0 0 0.25rem; font-weight: 700; letter-spacing: -0.02em; }
+.header-section p { font-size: 1.05rem; opacity: 0.85; margin: 0; }
 
-.container { max-width: 1200px; margin: 2.5rem auto 4rem; padding: 0 2rem; position: relative; z-index: 10; }
-
-h2.section-title {
-    color: #0f172a;
-    font-size: 1.75rem;
-    font-weight: 600;
-    margin: 3rem 0 1.5rem;
-    letter-spacing: -0.02em;
-}
-
-/* --- Grids & Cards --- */
-.grid-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 1.5rem;
-    margin-bottom: 2.5rem;
-}
-.cheat-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
-    display: flex;
-    flex-direction: column;
-}
-.cheat-card:hover {
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
-}
-.cheat-card-header {
-    background-color: var(--theme-color);
-    color: #1e293b;
-    padding: 0.75rem 1.25rem;
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-}
-.cheat-card-body { padding: 1.25rem; flex-grow: 1; font-size: 0.95rem; }
-.cheat-card-body ul { padding-left: 1.5rem; margin: 0; }
-.cheat-card-body li { margin-bottom: 0.5rem; }
+.container { max-width: 1200px; margin: 2rem auto 4rem; padding: 0 2rem; }
 
 /* --- Typography, Code & Tables --- */
 a { color: var(--theme-hover); text-decoration: none; font-weight: 500; }

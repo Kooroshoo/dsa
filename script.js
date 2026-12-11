@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
         modalBody: document.getElementById('modal-body')
     };
 
-    const toId = text => text.toLowerCase().replace(/[^\w]+/g, '-').replace(/(^-|-$)/g, '');
     
     // Core Data Dictionaries
     let templates = {}, templateTitles = {};
@@ -54,43 +53,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const tempDiv = document.createElement('div');
         tempDiv.innerHTML = marked.parse(content);
-        let grid = null, cardBody = null;
 
         Array.from(tempDiv.children).forEach(node => {
-            if (node.tagName === 'H2') {
-                const cleanText = node.textContent.replace(/\{.*?\}/g, '').trim();
-                DOM.main.append(
-                    Object.assign(document.createElement('h2'), { className: 'section-title', innerHTML: cleanText, id: toId(cleanText) }),
-                    grid = Object.assign(document.createElement('div'), { className: 'grid-container' })
-                );
-                cardBody = null;
-            } else if (node.tagName === 'H3') {
-                if (!grid) DOM.main.appendChild(grid = Object.assign(document.createElement('div'), { className: 'grid-container' }));
-                const cleanText = node.textContent.replace(/\{.*?\}/g, '').trim();
-                const card = Object.assign(document.createElement('div'), { className: 'cheat-card' });
-                card.innerHTML = `<div class="cheat-card-header">${cleanText}</div>`;
-                card.appendChild(cardBody = Object.assign(document.createElement('div'), { className: 'cheat-card-body' }));
-                grid.appendChild(card);
-            } else if (cardBody) {
-                if (node.tagName === 'TABLE') {
-                    const wrap = Object.assign(document.createElement('div'), { className: 'table-wrapper' });
-                    // Empty header cells extend the previous header across their column (e.g. "Patterns")
-                    node.querySelectorAll('thead th').forEach(th => {
-                        const prev = th.previousElementSibling;
-                        if (prev && !th.textContent.trim()) { prev.colSpan += 1; th.remove(); }
-                    });
-                    node.querySelectorAll('tbody tr').forEach(row => {
-                        const cell = row.querySelector('td:first-child');
-                        const targetEl = cell.querySelector('strong') || cell;
-                        targetEl.classList.add('table-algo-link');
-                        targetEl.setAttribute('data-algo', targetEl.textContent.trim());
-                    });
-                    wrap.appendChild(node);
-                    cardBody.appendChild(wrap);
-                } else {
-                    cardBody.appendChild(node);
-                }
-            }
+            if (node.tagName !== 'TABLE') return DOM.main.appendChild(node);
+            // Empty header cells extend the previous header across their column (e.g. "Patterns")
+            node.querySelectorAll('thead th').forEach(th => {
+                const prev = th.previousElementSibling;
+                if (prev && !th.textContent.trim()) { prev.colSpan += 1; th.remove(); }
+            });
+            node.querySelectorAll('tbody tr').forEach(row => {
+                const cell = row.querySelector('td:first-child');
+                const targetEl = cell.querySelector('strong') || cell;
+                targetEl.classList.add('table-algo-link');
+                targetEl.setAttribute('data-algo', targetEl.textContent.trim());
+            });
+            const wrap = Object.assign(document.createElement('div'), { className: 'table-wrapper' });
+            wrap.appendChild(node);
+            DOM.main.appendChild(wrap);
         });
         if (typeof Prism !== 'undefined') Prism.highlightAll();
     }
