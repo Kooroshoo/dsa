@@ -441,6 +441,30 @@ while queue:
             queue.append(node.right)
 ```
 
+## Grid BFS :: Grid Breadth-First Search
+
+**Best for:** Fewest steps on a grid.
+
+**Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$
+
+```python
+queue = deque([start])
+visited = {start}
+steps = 0
+
+while queue:
+    for _ in range(len(queue)):         # cells at this distance
+        r, c = queue.popleft()
+        ...                             # reached the goal? return steps
+
+        for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < rows and 0 <= nc < cols and (nr, nc) not in visited:
+                visited.add((nr, nc))
+                queue.append((nr, nc))
+    steps += 1
+```
+
 ## Graph BFS :: Graph Breadth-First Search
 
 **Best for:** Fewest steps between nodes in a graph.
@@ -465,30 +489,6 @@ while queue:
         if neighbour not in visited:
             visited.add(neighbour)
             queue.append(neighbour)
-```
-
-## Grid BFS :: Grid Breadth-First Search
-
-**Best for:** Fewest steps on a grid.
-
-**Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$
-
-```python
-queue = deque([start])
-visited = {start}
-steps = 0
-
-while queue:
-    for _ in range(len(queue)):         # cells at this distance
-        r, c = queue.popleft()
-        ...                             # reached the goal? return steps
-
-        for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
-            nr, nc = r + dr, c + dc
-            if 0 <= nr < rows and 0 <= nc < cols and (nr, nc) not in visited:
-                visited.add((nr, nc))
-                queue.append((nr, nc))
-    steps += 1
 ```
 
 ## Heap

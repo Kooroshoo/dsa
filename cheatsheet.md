@@ -25,9 +25,9 @@ plugins:
 | **Binary Search** | Fast search in sorted data | <span class="pattern-link" data-algo="Classic Binary Search">Classic</span><span class="pattern-problems"><a href="https://leetcode.com/problems/binary-search/" target="_blank" rel="noopener">#704</a> <a href="https://leetcode.com/problems/search-in-rotated-sorted-array/" target="_blank" rel="noopener">#33</a></span> | <span class="pattern-link" data-algo="Binary Search on Answer">On Answer</span><span class="pattern-problems"><a href="https://leetcode.com/problems/sqrtx/" target="_blank" rel="noopener">#69</a> <a href="https://leetcode.com/problems/koko-eating-bananas/" target="_blank" rel="noopener">#875</a></span> |  |  |  |
 | **Stack** | Last-in, first-out processing | <span class="pattern-link" data-algo="Matching Brackets">Matching Brackets</span><span class="pattern-problems"><a href="https://leetcode.com/problems/valid-parentheses/" target="_blank" rel="noopener">#20</a></span> | <span class="pattern-link" data-algo="Monotonic Stack">Monotonic Stack</span><span class="pattern-problems"><a href="https://leetcode.com/problems/next-greater-element-i/" target="_blank" rel="noopener">#496</a> <a href="https://leetcode.com/problems/daily-temperatures/" target="_blank" rel="noopener">#739</a></span> |  |  |  |
 | **DFS** | Exploring one path at a time | <span class="pattern-link" data-algo="Tree DFS">Trees</span><span class="pattern-problems"><a href="https://leetcode.com/problems/binary-tree-inorder-traversal/" target="_blank" rel="noopener">#94</a> <a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/" target="_blank" rel="noopener">#104</a> <a href="https://leetcode.com/problems/invert-binary-tree/" target="_blank" rel="noopener">#226</a> <a href="https://leetcode.com/problems/path-sum/" target="_blank" rel="noopener">#112</a><br><a href="https://leetcode.com/problems/diameter-of-binary-tree/" target="_blank" rel="noopener">#543</a> <a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/" target="_blank" rel="noopener">#236</a> <a href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank" rel="noopener">#98</a></span> | <span class="pattern-link" data-algo="Grid DFS">Grids</span><span class="pattern-problems"><a href="https://leetcode.com/problems/flood-fill/" target="_blank" rel="noopener">#733</a> <a href="https://leetcode.com/problems/number-of-islands/" target="_blank" rel="noopener">#200</a> <a href="https://leetcode.com/problems/max-area-of-island/" target="_blank" rel="noopener">#695</a></span> | <span class="pattern-link" data-algo="Graph DFS">Graphs</span><span class="pattern-problems"><a href="https://leetcode.com/problems/find-if-path-exists-in-graph/" target="_blank" rel="noopener">#1971</a> <a href="https://leetcode.com/problems/number-of-provinces/" target="_blank" rel="noopener">#547</a></span> | <span class="pattern-link" data-algo="Backtracking">Backtracking</span><span class="pattern-problems"><a href="https://leetcode.com/problems/subsets/" target="_blank" rel="noopener">#78</a> <a href="https://leetcode.com/problems/permutations/" target="_blank" rel="noopener">#46</a> <a href="https://leetcode.com/problems/combination-sum/" target="_blank" rel="noopener">#39</a></span> |  |
-| **BFS** | Exploring one level at a time | <span class="pattern-link" data-algo="Tree BFS">Trees</span><span class="pattern-problems"><a href="https://leetcode.com/problems/average-of-levels-in-binary-tree/" target="_blank" rel="noopener">#637</a> <a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank" rel="noopener">#102</a></span> | <span class="pattern-link" data-algo="Graph BFS">Graphs</span><span class="pattern-problems"><a href="https://leetcode.com/problems/find-if-path-exists-in-graph/" target="_blank" rel="noopener">#1971</a></span> | <span class="pattern-link" data-algo="Grid BFS">Grids</span><span class="pattern-problems"><a href="https://leetcode.com/problems/rotting-oranges/" target="_blank" rel="noopener">#994</a> <a href="https://leetcode.com/problems/shortest-path-in-binary-matrix/" target="_blank" rel="noopener">#1091</a></span> |  |  |
+| **BFS** | Exploring one level at a time | <span class="pattern-link" data-algo="Tree BFS">Trees</span><span class="pattern-problems"><a href="https://leetcode.com/problems/average-of-levels-in-binary-tree/" target="_blank" rel="noopener">#637</a> <a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank" rel="noopener">#102</a></span> | <span class="pattern-link" data-algo="Grid BFS">Grids</span><span class="pattern-problems"><a href="https://leetcode.com/problems/flood-fill/" target="_blank" rel="noopener">#733</a> <a href="https://leetcode.com/problems/rotting-oranges/" target="_blank" rel="noopener">#994</a> <a href="https://leetcode.com/problems/shortest-path-in-binary-matrix/" target="_blank" rel="noopener">#1091</a></span> | <span class="pattern-link" data-algo="Graph BFS">Graphs</span><span class="pattern-problems"><a href="https://leetcode.com/problems/find-if-path-exists-in-graph/" target="_blank" rel="noopener">#1971</a></span> |  |  |
 | **Heap** | Fast access to the smallest or largest | <span class="pattern-link" data-algo="Top K">Top K</span><span class="pattern-problems"><a href="https://leetcode.com/problems/kth-largest-element-in-a-stream/" target="_blank" rel="noopener">#703</a> <a href="https://leetcode.com/problems/kth-largest-element-in-an-array/" target="_blank" rel="noopener">#215</a></span> |  |  |  |  |
-| **DP** | Reusing answers to subproblems | <span class="pattern-link" data-algo="1D DP">1D DP</span><span class="pattern-problems"><a href="https://leetcode.com/problems/climbing-stairs/" target="_blank" rel="noopener">#70</a> <a href="https://leetcode.com/problems/house-robber/" target="_blank" rel="noopener">#198</a> <a href="https://leetcode.com/problems/coin-change/" target="_blank" rel="noopener">#322</a></span> | <span class="pattern-link" data-algo="2D DP">2D DP</span><span class="pattern-problems"><a href="https://leetcode.com/problems/unique-paths/" target="_blank" rel="noopener">#62</a></span> |  |  |  |
+| **DP** | Reusing answers to subproblems | <span class="pattern-link" data-algo="1D DP">1D DP</span><span class="pattern-problems"><a href="https://leetcode.com/problems/climbing-stairs/" target="_blank" rel="noopener">#70</a> <a href="https://leetcode.com/problems/house-robber/" target="_blank" rel="noopener">#198</a> <a href="https://leetcode.com/problems/coin-change/" target="_blank" rel="noopener">#322</a></span> | <span class="pattern-link" data-algo="2D DP">2D DP</span><span class="pattern-problems"><a href="https://leetcode.com/problems/pascals-triangle/" target="_blank" rel="noopener">#118</a> <a href="https://leetcode.com/problems/unique-paths/" target="_blank" rel="noopener">#62</a></span> |  |  |  |
 
 ## How to Plan {.solver}
 
@@ -324,12 +324,12 @@ plugins:
 - **Brute force:** Every route
 - **Plan:** <span class="pattern-link" data-algo="BFS">BFS</span> › <span class="pattern-link" data-algo="Tree BFS">Trees</span> → queue, process one level at a time · O(n)
 
-#### BFS · Find if Path Exists in Graph (BFS)
+#### BFS · Flood Fill (BFS)
 
 - **Data:** Graph
-- **Limits:** Large · Linear
+- **Limits:** Medium · Linear
 - **Brute force:** Every route
-- **Plan:** <span class="pattern-link" data-algo="BFS">BFS</span> › <span class="pattern-link" data-algo="Graph BFS">Graphs</span> → BFS from the source, stop at the destination · O(V + E)
+- **Plan:** <span class="pattern-link" data-algo="BFS">BFS</span> › <span class="pattern-link" data-algo="Grid BFS">Grids</span> → BFS from the start cell, recolour as you go · O(m·n)
 
 #### BFS · Rotting Oranges
 
@@ -344,6 +344,13 @@ plugins:
 - **Limits:** Medium · Linear
 - **Brute force:** Every route
 - **Plan:** <span class="pattern-link" data-algo="BFS">BFS</span> › <span class="pattern-link" data-algo="Grid BFS">Grids</span> → BFS from the top-left, 8 directions, count the steps · O(n²)
+
+#### BFS · Find if Path Exists in Graph (BFS)
+
+- **Data:** Graph
+- **Limits:** Large · Linear
+- **Brute force:** Every route
+- **Plan:** <span class="pattern-link" data-algo="BFS">BFS</span> › <span class="pattern-link" data-algo="Graph BFS">Graphs</span> → BFS from the source, stop at the destination · O(V + E)
 
 #### Heap · Kth Largest Element in a Stream
 
@@ -379,6 +386,13 @@ plugins:
 - **Limits:** Medium · Linear
 - **Brute force:** Ways / best
 - **Plan:** <span class="pattern-link" data-algo="DP">DP</span> › <span class="pattern-link" data-algo="1D DP">1D DP</span> → fewest(a) = 1 + min(fewest(a − coin)) · O(n·amount)
+
+#### DP · Pascal's Triangle
+
+- **Data:** Number
+- **Limits:** Small · Linear
+- **Brute force:** Ways / best
+- **Plan:** <span class="pattern-link" data-algo="DP">DP</span> › <span class="pattern-link" data-algo="2D DP">2D DP</span> → each value = the two above it · O(n²)
 
 #### DP · Unique Paths
 
