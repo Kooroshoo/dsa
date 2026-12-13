@@ -399,16 +399,38 @@ for a, b in edges:
     graph[b].append(a)                  # skip for directed graphs
 
 visited = set()
+stack = [start]
+
+while stack:
+    node = stack.pop()
+
+    if node in visited:
+        continue
+
+    visited.add(node)
+
+    for neighbour in graph[node]:
+        stack.append(neighbour)
+```
+
+```python
+graph = {node: [] for node in range(n)}
+
+for a, b in edges:
+    graph[a].append(b)
+    graph[b].append(a)                  # skip for directed graphs
+
+visited = set()
 
 def dfs(node):
     if node in visited:
         return
-    visited.add(node)
-    for nei in graph[node]:
-        dfs(nei)
-```
 
-**Count groups:** call `dfs` from every unvisited node, and count the calls.
+    visited.add(node)
+
+    for neighbour in graph[node]:
+        dfs(neighbour)
+```
 
 ## Backtracking
 
