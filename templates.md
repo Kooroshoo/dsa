@@ -250,9 +250,9 @@ stack[-1]                               # peek
 not stack                               # is empty
 ```
 
-## Matching Brackets
+## Most Recent
 
-**Best for:** Matching opening and closing pairs.
+**Best for:** Resolving the most recent unfinished item first.
 
 **Time:** $O(n)$ · **Space:** $O(n)$
 
@@ -268,22 +268,6 @@ for ch in s:
         stack.append(ch)
 
 return not stack
-```
-
-## Monotonic Stack
-
-**Best for:** Finding the next greater or smaller item.
-
-**Time:** $O(n)$ · **Space:** $O(n)$ (each index is pushed and popped once)
-
-```python
-stack = []                              # indices, values decreasing
-
-for i, x in enumerate(arr):
-    while stack and arr[stack[-1]] < x:
-        j = stack.pop()
-        ...                             # x is the next greater for arr[j]
-    stack.append(i)
 ```
 
 ## DFS :: Depth-First Search
@@ -430,25 +414,6 @@ def dfs(node):
 
     for neighbour in graph[node]:
         dfs(neighbour)
-```
-
-## Backtracking
-
-**Best for:** Generating every subset, permutation or combination.
-
-**Time:** $O(n \cdot 2^n)$ · **Space:** $O(n)$ (recursion depth)
-
-```python
-res = []
-
-def backtrack(start, path):
-    res.append(path[:])                 # every path is a subset
-    for i in range(start, len(nums)):
-        path.append(nums[i])
-        backtrack(i + 1, path)
-        path.pop()
-
-backtrack(0, [])
 ```
 
 ## BFS :: Breadth-First Search
