@@ -280,7 +280,7 @@ stack = [start]
 
 while stack:
     node = stack.pop()
-    ...                                 # do something with node
+    ...                                 # process node
 
     for neighbour in ...:               # nodes next to this one
         if neighbour not in visited:
@@ -293,7 +293,7 @@ visited = set()
 
 def dfs(node):
     visited.add(node)
-    ...                                 # do something with node
+    ...                                 # process node
 
     for neighbour in ...:               # nodes next to this one
         if neighbour not in visited:
@@ -344,6 +344,7 @@ while stack:
         continue
 
     visited.add((r, c))
+    ...                                 # process cell
 
     stack.append((r + 1, c))            # down
     stack.append((r - 1, c))            # up
@@ -362,6 +363,7 @@ def dfs(r, c):
         return
 
     visited.add((r, c))
+    ...                                 # process cell
 
     dfs(r + 1, c)                       # down
     dfs(r - 1, c)                       # up
@@ -392,6 +394,7 @@ while stack:
         continue
 
     visited.add(node)
+    ...                                 # process node
 
     for neighbour in graph[node]:
         stack.append(neighbour)
@@ -411,6 +414,7 @@ def dfs(node):
         return
 
     visited.add(node)
+    ...                                 # process node
 
     for neighbour in graph[node]:
         dfs(neighbour)
@@ -426,7 +430,7 @@ visited = {start}
 
 while queue:
     node = queue.popleft()
-    ...                                 # do something with node
+    ...                                 # process node
 
     for neighbour in ...:               # nodes next to this one
         if neighbour not in visited:
@@ -446,7 +450,7 @@ queue = deque([root])
 while queue:
     for _ in range(len(queue)):         # one level
         node = queue.popleft()
-        ...                             # do something with node
+        ...                             # process node
 
         if node.left:
             queue.append(node.left)
@@ -461,21 +465,25 @@ while queue:
 **Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$
 
 ```python
-queue = deque([start])
-visited = {start}
-steps = 0
+rows, cols = len(grid), len(grid[0])
+visited = set()
+queue = deque([(start_r, start_c, 0)])  # row, col, steps
 
 while queue:
-    for _ in range(len(queue)):         # cells at this distance
-        r, c = queue.popleft()
-        ...                             # reached the goal? return steps
+    r, c, steps = queue.popleft()
 
-        for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
-            nr, nc = r + dr, c + dc
-            if 0 <= nr < rows and 0 <= nc < cols and (nr, nc) not in visited:
-                visited.add((nr, nc))
-                queue.append((nr, nc))
-    steps += 1
+    if not (0 <= r < rows and 0 <= c < cols):
+        continue
+    if (r, c) in visited or ...:
+        continue
+
+    visited.add((r, c))
+    ...                                 # process cell
+
+    queue.append((r + 1, c, steps + 1)) # down
+    queue.append((r - 1, c, steps + 1)) # up
+    queue.append((r, c + 1, steps + 1)) # right
+    queue.append((r, c - 1, steps + 1)) # left
 ```
 
 ## Graph BFS :: Graph Breadth-First Search
@@ -491,17 +499,20 @@ for a, b in edges:
     graph[a].append(b)
     graph[b].append(a)                  # skip for directed graphs
 
+visited = set()
 queue = deque([start])
-visited = {start}
 
 while queue:
     node = queue.popleft()
-    ...                                 # do something with node
+
+    if node in visited:
+        continue
+
+    visited.add(node)
+    ...                                 # process node
 
     for neighbour in graph[node]:
-        if neighbour not in visited:
-            visited.add(neighbour)
-            queue.append(neighbour)
+        queue.append(neighbour)
 ```
 
 ## Heap
