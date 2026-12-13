@@ -320,7 +320,7 @@ def dfs(node):
 
 ## Tree DFS :: Tree Depth-First Search
 
-**Best for:** Computing depths, paths and changes in a tree.
+**Best for:** Visiting every node in a tree.
 
 **Time:** $O(n)$ · **Space:** $O(h)$ (h = tree height)
 
@@ -342,7 +342,7 @@ def dfs(node):
 
 ## Grid DFS :: Grid Depth-First Search
 
-**Best for:** Finding connected regions on a grid.
+**Best for:** Visiting every connected cell on a grid.
 
 **Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$
 
@@ -387,7 +387,7 @@ def dfs(r, c):
 
 ## Graph DFS :: Graph Depth-First Search
 
-**Best for:** Finding paths and connected groups in a graph.
+**Best for:** Visiting every connected node in a graph.
 
 **Time:** $O(V + E)$ · **Space:** $O(V + E)$
 
