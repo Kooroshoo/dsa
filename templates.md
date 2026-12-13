@@ -88,7 +88,14 @@ for x in arr:
 
 **Best for:** Scanning in a single pass.
 
-**Idea:** two indices replace a nested loop: $O(n)$ instead of $O(n^2)$.
+```python
+left, right = 0, len(arr) - 1
+
+while left < right:
+    ...                                 # move left, right, or both
+```
+
+**Note:** two indices replace a nested loop: $O(n)$ instead of $O(n^2)$.
 
 ## Opposite Ends
 
@@ -216,7 +223,7 @@ while left <= right:
 return -1
 ```
 
-**Rotated array:** one half around `mid` is always sorted. If the target lies inside that half, search it; otherwise search the other half.
+**Rotated Array:** one half around `mid` is always sorted. If the target lies inside that half, search it; otherwise search the other half.
 
 ## Binary Search on Answer
 
@@ -257,18 +264,16 @@ not stack                               # is empty
 **Time:** $O(n)$ · **Space:** $O(n)$
 
 ```python
-pairs = {')': '(', ']': '[', '}': '{'}
 stack = []
 
-for ch in s:
-    if ch in pairs:
-        if not stack or stack.pop() != pairs[ch]:
-            return False
+for x in arr:
+    if stack and ...:                   # x resolves stack[-1]
+        stack.pop()
     else:
-        stack.append(ch)
-
-return not stack
+        stack.append(x)
 ```
+
+**Valid Parentheses:** push openers; pop when `x` closes `stack[-1]`; valid if the stack ends empty.
 
 ## DFS :: Depth-First Search
 
@@ -531,7 +536,7 @@ for x in arr:
         heapq.heappop(heap)
 ```
 
-**Tip:** `heap[0]` is the kth largest. For the k smallest, push `-x`.
+**Note:** `heap[0]` is the kth largest. For the k smallest, push `-x`.
 
 ## DP :: Dynamic Programming
 
@@ -549,7 +554,7 @@ def dp(i):
     return memo[i]
 ```
 
-**Bottom-up:** fill a `dp` array from the base case up (see 1D DP).
+**Note:** bottom-up DP fills a `dp` array from the base case up (see 1D DP).
 
 ## 1D DP :: 1D Dynamic Programming
 
@@ -574,14 +579,14 @@ return dp[n]
 **Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$ (O(n) keeping only the previous row)
 
 ```python
-m, n = len(a), len(b)
-dp = [[0] * (n + 1) for _ in range(m + 1)]  # dp[i][j] = answer for a[:i], b[:j]
+rows, cols = ..., ...
+dp = [[0] * cols for _ in range(rows)]  # dp[r][c] = answer for cell (r, c)
 
-for i in range(1, m + 1):
-    for j in range(1, n + 1):
-        dp[i][j] = ...                  # from dp[i-1][j], dp[i][j-1], dp[i-1][j-1]
+for r in range(rows):
+    for c in range(cols):
+        dp[r][c] = ...                  # from dp[r - 1][c] and dp[r][c - 1]
 
-return dp[m][n]
+return dp[rows - 1][cols - 1]
 ```
 
 **Unique Paths:** `dp[r][c] = dp[r - 1][c] + dp[r][c - 1]`.
