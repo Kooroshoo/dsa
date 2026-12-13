@@ -188,15 +188,10 @@ while fast and fast.next:
 **Best for:** Fast search in sorted data.
 
 ```python
-left, right = 0, len(arr) - 1
-
+left, right = ..., ...
 while left <= right:
     mid = (left + right) // 2
-
-    if ...:                             # answer is right of mid
-        left = mid + 1
-    else:
-        right = mid - 1
+    ...                                 # keep the half that holds the answer
 ```
 
 ## Classic Binary Search
