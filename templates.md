@@ -92,7 +92,7 @@ for x in arr:
 
 ## Opposite Ends
 
-**Best for:** Palindromes and pair sums in sorted arrays.
+**Best for:** Checking palindromes and pair sums in sorted arrays.
 
 **Time:** $O(n)$ · **Space:** $O(1)$
 
@@ -111,7 +111,7 @@ while left < right:
 
 ## Same Direction
 
-**Best for:** In-place array edits like removing duplicates or moving zeroes.
+**Best for:** Editing an array in place.
 
 **Time:** $O(n)$ · **Space:** $O(1)$
 
@@ -128,7 +128,7 @@ return slow
 
 ## Sliding Window
 
-**Best for:** Longest, shortest or fixed-size contiguous subarrays and substrings.
+**Best for:** Finding the best contiguous subarray or substring.
 
 **Time:** $O(n)$ · **Space:** $O(k)$ (k = items in the window)
 
@@ -220,7 +220,7 @@ return -1
 
 ## Binary Search on Answer
 
-**Best for:** "Smallest/largest value that works" when a guess can be checked quickly.
+**Best for:** Finding the smallest or largest value that works.
 
 **Time:** $O(n \log R)$ · **Space:** $O(1)$ (R = range of answers, each check is O(n))
 
@@ -252,7 +252,7 @@ not stack                               # is empty
 
 ## Matching Brackets
 
-**Best for:** Valid parentheses or any open/close pairing.
+**Best for:** Matching opening and closing pairs.
 
 **Time:** $O(n)$ · **Space:** $O(n)$
 
@@ -272,7 +272,7 @@ return not stack
 
 ## Monotonic Stack
 
-**Best for:** Next greater/smaller element, or "how many days until warmer".
+**Best for:** Finding the next greater or smaller item.
 
 **Time:** $O(n)$ · **Space:** $O(n)$ (each index is pushed and popped once)
 
@@ -320,7 +320,7 @@ def dfs(node):
 
 ## Tree DFS :: Tree Depth-First Search
 
-**Best for:** Depth, paths, or comparing and modifying trees.
+**Best for:** Computing depths, paths and changes in a tree.
 
 **Time:** $O(n)$ · **Space:** $O(h)$ (h = tree height)
 
@@ -342,26 +342,52 @@ def dfs(node):
 
 ## Grid DFS :: Grid Depth-First Search
 
-**Best for:** Islands, regions and flood fill on a grid.
+**Best for:** Finding connected regions on a grid.
 
 **Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$
 
 ```python
-def dfs(r, c):
-    if not (0 <= r < rows and 0 <= c < cols) or (r, c) in visited:
-        return
-    if ...:                             # not part of the region
-        return
+rows, cols = len(grid), len(grid[0])
+visited = set()
+stack = [(start_r, start_c)]
+
+while stack:
+    r, c = stack.pop()
+
+    if not (0 <= r < rows and 0 <= c < cols):
+        continue
+    if (r, c) in visited or ...:        # not part of the region
+        continue
+
     visited.add((r, c))
-    for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
-        dfs(r + dr, c + dc)
+
+    stack.append((r + 1, c))            # down
+    stack.append((r - 1, c))            # up
+    stack.append((r, c + 1))            # right
+    stack.append((r, c - 1))            # left
 ```
 
-**Count islands:** call `dfs` from every unvisited land cell, and count the calls.
+```python
+rows, cols = len(grid), len(grid[0])
+visited = set()
+
+def dfs(r, c):
+    if not (0 <= r < rows and 0 <= c < cols):
+        return
+    if (r, c) in visited or ...:        # not part of the region
+        return
+
+    visited.add((r, c))
+
+    dfs(r + 1, c)                       # down
+    dfs(r - 1, c)                       # up
+    dfs(r, c + 1)                       # right
+    dfs(r, c - 1)                       # left
+```
 
 ## Graph DFS :: Graph Depth-First Search
 
-**Best for:** Paths and connected groups in a graph.
+**Best for:** Finding paths and connected groups in a graph.
 
 **Time:** $O(V + E)$ · **Space:** $O(V + E)$
 
@@ -423,7 +449,7 @@ while queue:
 
 ## Tree BFS :: Tree Breadth-First Search
 
-**Best for:** Level-order traversal.
+**Best for:** Visiting a tree level by level.
 
 **Time:** $O(n)$ · **Space:** $O(w)$ (w = widest level)
 
@@ -443,7 +469,7 @@ while queue:
 
 ## Grid BFS :: Grid Breadth-First Search
 
-**Best for:** Fewest steps on a grid.
+**Best for:** Finding the fewest steps on a grid.
 
 **Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$
 
@@ -467,7 +493,7 @@ while queue:
 
 ## Graph BFS :: Graph Breadth-First Search
 
-**Best for:** Fewest steps between nodes in a graph.
+**Best for:** Finding the fewest steps between nodes.
 
 **Time:** $O(V + E)$ · **Space:** $O(V + E)$
 
@@ -507,7 +533,7 @@ heap[0]                                 # peek the smallest
 
 ## Top K
 
-**Best for:** The k largest, smallest, closest or most frequent items.
+**Best for:** Finding the k largest, smallest or most frequent items.
 
 **Time:** $O(n \log k)$ · **Space:** $O(k)$
 
@@ -542,7 +568,7 @@ def dp(i):
 
 ## 1D DP :: 1D Dynamic Programming
 
-**Best for:** The answer at step i depends on the previous one or two answers.
+**Best for:** Building each answer from the previous ones.
 
 **Time:** $O(n)$ · **Space:** $O(n)$ (O(1) keeping only the last two values)
 
@@ -558,7 +584,7 @@ return dp[n]
 
 ## 2D DP :: 2D Dynamic Programming
 
-**Best for:** A grid or two strings, where `dp[i][j]` depends on its neighbours.
+**Best for:** Building a grid of answers from its neighbours.
 
 **Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$ (O(n) keeping only the previous row)
 
