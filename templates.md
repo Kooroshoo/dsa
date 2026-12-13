@@ -275,29 +275,20 @@ return not stack
 **Best for:** Exploring one path at a time.
 
 ```python
-visited = {start}
 stack = [start]
 
 while stack:
-    node = stack.pop()
+    node = stack.pop()                  # newest first → goes deep
     ...                                 # process node
-
-    for neighbour in ...:               # nodes next to this one
-        if neighbour not in visited:
-            visited.add(neighbour)
-            stack.append(neighbour)
+    for neighbour in ...:
+        stack.append(neighbour)
 ```
 
 ```python
-visited = set()
-
 def dfs(node):
-    visited.add(node)
     ...                                 # process node
-
-    for neighbour in ...:               # nodes next to this one
-        if neighbour not in visited:
-            dfs(neighbour)
+    for neighbour in ...:
+        dfs(neighbour)
 ```
 
 **Note:** Recursion is more common.
@@ -426,16 +417,12 @@ def dfs(node):
 
 ```python
 queue = deque([start])                  # from collections import deque
-visited = {start}
 
 while queue:
-    node = queue.popleft()
+    node = queue.popleft()              # oldest first → goes wide
     ...                                 # process node
-
-    for neighbour in ...:               # nodes next to this one
-        if neighbour not in visited:
-            visited.add(neighbour)
-            queue.append(neighbour)
+    for neighbour in ...:
+        queue.append(neighbour)
 ```
 
 ## Tree BFS :: Tree Breadth-First Search
