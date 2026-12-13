@@ -356,7 +356,7 @@ while stack:
 
     if not (0 <= r < rows and 0 <= c < cols):
         continue
-    if (r, c) in visited or ...:        # not part of the region
+    if (r, c) in visited or ...:
         continue
 
     visited.add((r, c))
@@ -374,7 +374,7 @@ visited = set()
 def dfs(r, c):
     if not (0 <= r < rows and 0 <= c < cols):
         return
-    if (r, c) in visited or ...:        # not part of the region
+    if (r, c) in visited or ...:
         return
 
     visited.add((r, c))
