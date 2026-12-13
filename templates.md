@@ -89,13 +89,10 @@ for x in arr:
 **Best for:** Scanning in a single pass.
 
 ```python
-left, right = 0, len(arr) - 1
-
-while left < right:
-    ...                                 # move left, right, or both
+p1, p2 = ..., ...
+while ...:
+    ...
 ```
-
-**Note:** two indices replace a nested loop: $O(n)$ instead of $O(n^2)$.
 
 ## Opposite Ends
 
