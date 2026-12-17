@@ -181,13 +181,6 @@ while fast and fast.next:
 
 **Best for:** Fast search in sorted data.
 
-```python
-left, right = ..., ...
-while left <= right:
-    mid = (left + right) // 2
-    ...                                 # keep the half that holds the answer
-```
-
 ## Classic Binary Search
 
 **Best for:** Finding a target in a sorted (or rotated) array.
