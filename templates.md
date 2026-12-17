@@ -554,19 +554,30 @@ for i in range(1, n + 1):
 
 ## 2D DP :: 2D Dynamic Programming
 
-**Best for:** Building a grid of answers from its neighbours.
+**Best for:** Building each answer from previous ones in a table.
 
-**Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$ (O(n) keeping only the previous row)
+**Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$
 
 ```python
-rows, cols = ..., ...
-dp = [[0] * cols for _ in range(rows)]  # dp[r][c] = answer for cell (r, c)
+memo = {}                               # top-down: recursion + memoization
 
-for r in range(rows):
-    for c in range(cols):
-        dp[r][c] = ...                  # from dp[r - 1][c] and dp[r][c - 1]
+def dp(r, c):
+    if (r, c) in memo:
+        return memo[r, c]
+    if ...:                             # base case
+        return ...
 
-return dp[rows - 1][cols - 1]
+    memo[r, c] = ...                    # recurse: dp(smaller r, c)
+    return memo[r, c]
 ```
 
-**Unique Paths:** `dp[r][c] = dp[r - 1][c] + dp[r][c - 1]`.
+```python
+dp = [[0] * cols for _ in range(rows)]  # bottom-up: loop + tabulation
+...                                     # base cases: first row and column
+
+for r in range(1, rows):
+    for c in range(1, cols):
+        dp[r][c] = ...                  # from earlier dp values
+```
+
+**Note:** Use bottom-up for large n.
