@@ -409,7 +409,7 @@ while queue:
         queue.append(neighbour)
 ```
 
-**Note:** Don't use `list.pop(0)` as a queue. It's $O(N)$, while `deque.popleft()` is $O(1)$.
+**Note:** Don't use a list: `pop(0)` is $O(N)$.
 
 ## Tree BFS :: Tree Breadth-First Search
 
