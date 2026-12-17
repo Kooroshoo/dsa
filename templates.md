@@ -88,12 +88,6 @@ for x in arr:
 
 **Best for:** Scanning in a single pass.
 
-```python
-p1, p2 = ..., ...
-while ...:
-    ...
-```
-
 ## Opposite Ends
 
 **Best for:** Checking palindromes and pair sums in sorted arrays.
