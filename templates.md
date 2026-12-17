@@ -551,33 +551,3 @@ for i in range(1, n + 1):
 ```
 
 **Note:** Use bottom-up for large n.
-
-## 2D DP :: 2D Dynamic Programming
-
-**Best for:** Building each answer from previous ones in a table.
-
-**Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$
-
-```python
-memo = {}                               # top-down: recursion + memoization
-
-def dp(r, c):
-    if (r, c) in memo:
-        return memo[r, c]
-    if ...:                             # base case
-        return ...
-
-    memo[r, c] = ...                    # recurse: dp(smaller r, c)
-    return memo[r, c]
-```
-
-```python
-dp = [[0] * cols for _ in range(rows)]  # bottom-up: loop + tabulation
-...                                     # base cases: first row and column
-
-for r in range(1, rows):
-    for c in range(1, cols):
-        dp[r][c] = ...                  # from earlier dp values
-```
-
-**Note:** Use bottom-up for large n.
