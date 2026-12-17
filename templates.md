@@ -523,34 +523,35 @@ for x in arr:
 
 **Best for:** Reusing answers to subproblems.
 
-```python
-memo = {}                               # top-down: recursion + memo
-
-def dp(i):
-    if ...:                             # base case
-        return ...
-    if i in memo:
-        return memo[i]
-    memo[i] = ...                       # from smaller dp(...) calls
-    return memo[i]
-```
-
-**Note:** bottom-up DP fills a `dp` array from the base case up (see 1D DP).
-
 ## 1D DP :: 1D Dynamic Programming
 
 **Best for:** Building each answer from the previous ones.
 
-**Time:** $O(n)$ · **Space:** $O(n)$ (O(1) keeping only the last two values)
+**Time:** $O(n)$ · **Space:** $O(n)$
+
+**Top-down:** recursion plus remembering.
 
 ```python
-dp = [0] * (n + 1)                      # dp[i] = answer for the first i items
-dp[0], dp[1] = ..., ...                 # base cases
+memo = {}
 
-for i in range(2, n + 1):
-    dp[i] = ...                         # from dp[i - 1] and dp[i - 2]
+def dp(i):
+    if i in memo:
+        return memo[i]
+    if ...:                             # base case
+        return ...
 
-return dp[n]
+    memo[i] = ...                       # from smaller dp(...)
+    return memo[i]
+```
+
+**Bottom-up:** a loop plus remembering. Best for large n.
+
+```python
+dp = [0] * (n + 1)
+dp[0] = ...                             # base case
+
+for i in range(1, n + 1):
+    dp[i] = ...                         # from earlier dp values
 ```
 
 ## 2D DP :: 2D Dynamic Programming
