@@ -2,8 +2,6 @@
 
 **Best for:** Fast lookup and counting.
 
-**Note:** A `set` is just a `dict` that only stores keys (no values).
-
 ```python
 hashmap = {}
 
@@ -28,6 +26,8 @@ hashset.discard(value)                  # safe remove
 for value in hashset:                   # iterate
     pass
 ```
+
+**Note:** A `set` is just a `dict` that only stores keys (no values).
 
 ## Seen
 
