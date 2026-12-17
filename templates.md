@@ -530,7 +530,7 @@ for x in arr:
 **Time:** $O(n)$ · **Space:** $O(n)$
 
 ```python
-memo = {}                               # top-down: recursion + remembering
+memo = {}                               # top-down: recursion + memoization
 
 def dp(i):
     if i in memo:
@@ -543,12 +543,14 @@ def dp(i):
 ```
 
 ```python
-dp = [0] * (n + 1)                      # bottom-up: loop, best for large n
+dp = [0] * (n + 1)                      # bottom-up: loop + tabulation
 dp[0] = ...                             # base case
 
 for i in range(1, n + 1):
     dp[i] = ...                         # from earlier dp values
 ```
+
+**Note:** Use bottom-up for large n.
 
 ## 2D DP :: 2D Dynamic Programming
 
