@@ -529,10 +529,8 @@ for x in arr:
 
 **Time:** $O(n)$ · **Space:** $O(n)$
 
-**Top-down:** recursion plus remembering.
-
 ```python
-memo = {}
+memo = {}                               # top-down: recursion + remembering
 
 def dp(i):
     if i in memo:
@@ -544,10 +542,8 @@ def dp(i):
     return memo[i]
 ```
 
-**Bottom-up:** a loop plus remembering. Best for large n.
-
 ```python
-dp = [0] * (n + 1)
+dp = [0] * (n + 1)                      # bottom-up: loop, best for large n
 dp[0] = ...                             # base case
 
 for i in range(1, n + 1):
