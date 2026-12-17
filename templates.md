@@ -540,7 +540,7 @@ def dp(i):
     if ...:                             # base case
         return ...
 
-    memo[i] = ...                       # from smaller dp(...)
+    memo[i] = ...                       # recurse: dp(smaller i)
     return memo[i]
 ```
 
