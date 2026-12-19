@@ -90,7 +90,7 @@ for x in arr:
 
 ## Opposite Ends
 
-**Best for:** Checking palindromes and pair sums in sorted arrays.
+**Best for:** Comparing pairs from both ends of an array or string.
 
 **Time:** $O(n)$ · **Space:** $O(1)$
 
@@ -98,14 +98,12 @@ for x in arr:
 left, right = 0, len(arr) - 1
 
 while left < right:
-    ...                                 # use arr[left] and arr[right]
-    if ...:
+    ...                                 # check the pair
+    if ...:                             # which side to move
         left += 1
     else:
         right -= 1
 ```
-
-**3Sum:** sort, fix one number, then run this on the rest.
 
 ## Same Direction
 
