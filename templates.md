@@ -124,19 +124,22 @@ return write                            # new length
 
 ## Sliding Window
 
-**Best for:** Finding the best window in an array or string.
+**Best for:** Finding the best subarray or substring by expanding and shrinking a window.
 
 **Time:** $O(n)$ · **Space:** $O(k)$ (k = items in the window)
 
 ```python
 left = 0
+best = 0
 
 for right in range(len(arr)):
     ...                                 # add arr[right]
-    while ...:                          # window breaks the rule
+    while ...:                          # window is invalid
         ...                             # remove arr[left]
         left += 1
-    ...                                 # window is arr[left:right + 1]
+    best = max(best, right - left + 1)  # window size
+
+return best
 ```
 
 ## Linked List Reversal
