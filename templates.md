@@ -107,7 +107,7 @@ while left < right:
 
 ## Same Direction
 
-**Best for:** Editing an array in place.
+**Best for:** Editing an array in place, moving both pointers forward.
 
 **Time:** $O(n)$ · **Space:** $O(1)$
 
@@ -124,7 +124,7 @@ return slow
 
 ## Sliding Window
 
-**Best for:** Finding the best contiguous subarray or substring.
+**Best for:** Finding the best window in an array or string.
 
 **Time:** $O(n)$ · **Space:** $O(k)$ (k = items in the window)
 
@@ -159,7 +159,7 @@ return prev
 
 ## Fast & Slow Pointers
 
-**Best for:** Finding a cycle or the middle of a linked list.
+**Best for:** Finding a cycle or the middle of a linked list using a fast and a slow pointer.
 
 **Time:** $O(n)$ · **Space:** $O(1)$
 
