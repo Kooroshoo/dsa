@@ -130,17 +130,17 @@ return write                            # new length
 
 ```python
 left = 0
-best = 0
+window = 0
 
 for right in range(len(arr)):
-    ...                                 # add arr[right]
-    while ...:                          # window is invalid
-        ...                             # remove arr[left]
+    window += arr[right]                # expand
+    while ...:                          # shrink while invalid
+        window -= arr[left]
         left += 1
-    best = max(best, right - left + 1)  # window size
-
-return best
+    ...                                 # check the window
 ```
+
+**Note:** `window` can be a sum, a counter, a set or a dict.
 
 ## Linked List Reversal
 
