@@ -171,13 +171,12 @@ return prev                             # new head
 slow = fast = head
 
 while fast and fast.next:
-    slow = slow.next
-    fast = fast.next.next
-    if slow is fast:
-        return True
-
-# no cycle: slow is now at the middle
+    slow = slow.next                    # 1 step
+    fast = fast.next.next               # 2 steps
+    ...                                 # check slow and fast
 ```
+
+**Note:** If the loop ends, `slow` is at the middle. If `slow` meets `fast`, there's a cycle.
 
 ## Binary Search
 
