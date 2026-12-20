@@ -130,17 +130,18 @@ return write                            # new length
 
 ```python
 left = 0
-window = 0
+window = ...                            # sum, counter, set or dict
+best = ...
 
-for right in range(len(arr)):
-    window += arr[right]                # expand
+for right in range(len(arr)):           # expand window
+    ...                                 # add arr[right] to window
     while ...:                          # shrink while invalid
-        window -= arr[left]
+        ...                             # remove arr[left] from window
         left += 1
-    ...                                 # check the window
+    ...                                 # update best
 ```
 
-**Note:** `window` can be a sum, a counter, a set or a dict.
+**Note:** Track the window with a sum, counter, set or dict.
 
 ## Linked List Reversal
 
