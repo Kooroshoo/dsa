@@ -153,12 +153,12 @@ for right in range(len(arr)):           # expand window
 prev, curr = None, head
 
 while curr:
-    nxt = curr.next
-    curr.next = prev
+    nxt = curr.next                     # save next
+    curr.next = prev                    # reverse the link
     prev = curr
     curr = nxt
 
-return prev
+return prev                             # new head
 ```
 
 ## Fast & Slow Pointers
