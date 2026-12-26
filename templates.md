@@ -184,7 +184,7 @@ while fast and fast.next:
 
 ## Classic Binary Search
 
-**Best for:** Finding a target in a sorted (or rotated) array.
+**Best for:** Finding a target in a sorted array.
 
 **Time:** $O(\log n)$ · **Space:** $O(1)$
 
@@ -193,17 +193,15 @@ left, right = 0, len(arr) - 1
 
 while left <= right:
     mid = (left + right) // 2
-    if arr[mid] == target:
+    if ...:                             # mid is the target
         return mid
-    elif arr[mid] < target:
+    elif ...:                           # target is on the right
         left = mid + 1
     else:
         right = mid - 1
 
-return -1
+return ...                              # not found
 ```
-
-**Rotated Array:** one half around `mid` is always sorted. If the target lies inside that half, search it; otherwise search the other half.
 
 ## Binary Search on Answer
 
@@ -217,11 +215,11 @@ left, right = ..., ...                  # range of possible answers
 while left < right:
     mid = (left + right) // 2
     if ...:                             # mid works
-        right = mid
+        right = mid                     # try smaller
     else:
-        left = mid + 1
+        left = mid + 1                  # try bigger
 
-return left
+return left                             # smallest that works
 ```
 
 ## Stack
