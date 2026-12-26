@@ -222,7 +222,11 @@ while left < right:
 return left                             # smallest that works
 ```
 
-**Note:** For the largest, round mid up, then `left = mid` and `right = mid - 1`.
+**Note:** For the largest:
+
+- `mid = (left + right + 1) // 2`
+- `left = mid`
+- `right = mid - 1`
 
 ## Stack
 
