@@ -222,6 +222,8 @@ while left < right:
 return left                             # smallest that works
 ```
 
+**Note:** For the largest, round mid up, then `left = mid` and `right = mid - 1`.
+
 ## Stack
 
 **Best for:** Last-in, first-out processing.
