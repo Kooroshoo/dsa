@@ -203,31 +203,6 @@ while left <= right:
 return ...                              # not found
 ```
 
-## Binary Search on Answer
-
-**Best for:** Finding the smallest or largest value that works.
-
-**Time:** $O(n \log R)$ · **Space:** $O(1)$ (R = range of answers, each check is O(n))
-
-```python
-left, right = ..., ...                  # range of possible answers
-
-while left < right:
-    mid = (left + right) // 2
-    if ...:                             # mid works
-        right = mid                     # try smaller
-    else:
-        left = mid + 1                  # try bigger
-
-return left                             # smallest that works
-```
-
-**Note:** For the largest:
-
-- `mid = (left + right + 1) // 2`
-- `left = mid`
-- `right = mid - 1`
-
 ## Stack
 
 **Best for:** Last-in, first-out processing.
