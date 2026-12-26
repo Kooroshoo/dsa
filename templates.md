@@ -453,10 +453,10 @@ for a, b in edges:
     graph[b].append(a)                  # skip for directed graphs
 
 visited = set()
-queue = deque([start])
+queue = deque([(start, 0)])             # node, steps
 
 while queue:
-    node = queue.popleft()
+    node, steps = queue.popleft()
 
     if node in visited:
         continue
@@ -465,7 +465,7 @@ while queue:
     ...                                 # process node
 
     for neighbour in graph[node]:
-        queue.append(neighbour)
+        queue.append((neighbour, steps + 1))
 ```
 
 ## Heap
