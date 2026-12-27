@@ -139,27 +139,6 @@ for read in range(len(arr)):
 return write                            # new length
 ```
 
-## Merge
-
-**Best for:** Merging two sorted lists into one sorted list.
-
-**Time:** $O(n + m)$ · **Space:** $O(n + m)$
-
-```python
-i, j = 0, 0
-result = []
-
-while i < len(a) and j < len(b):
-    if a[i] <= b[j]:                    # take the smaller
-        result.append(a[i])
-        i += 1
-    else:
-        result.append(b[j])
-        j += 1
-
-result += a[i:] + b[j:]                 # add what's left
-```
-
 ## Sliding Window
 
 **Best for:** Finding the best subarray or substring by expanding and shrinking a window.
@@ -215,6 +194,43 @@ while fast and fast.next:
 ```
 
 **Note:** If the loop ends, `slow` is at the middle. If `slow` meets `fast`, there's a cycle.
+
+## Merge
+
+**Best for:** Merging two sorted arrays or linked lists into one.
+
+**Time:** $O(n + m)$ · **Space:** $O(n + m)\ /\ O(1)$ (arrays / linked lists)
+
+```python
+i, j = 0, 0
+result = []
+
+while i < len(a) and j < len(b):
+    if a[i] <= b[j]:                    # a[i] is smaller
+        result.append(a[i])
+        i += 1
+    else:
+        result.append(b[j])
+        j += 1
+
+return result + a[i:] + b[j:]           # add what's left
+```
+
+```python
+dummy = tail = ListNode()               # placeholder head
+
+while a and b:
+    if a.val <= b.val:                  # a is smaller
+        tail.next = a
+        a = a.next
+    else:
+        tail.next = b
+        b = b.next
+    tail = tail.next                    # move to the end
+
+tail.next = a or b                      # add what's left
+return dummy.next                       # merged head
+```
 
 ## Binary Search
 
