@@ -216,9 +216,9 @@ stack[-1]                               # peek
 not stack                               # is empty
 ```
 
-## Most Recent
+## Matching
 
-**Best for:** Resolving the most recent unfinished item first.
+**Best for:** Matching each item with the most recent one.
 
 **Time:** $O(n)$ · **Space:** $O(n)$
 
@@ -226,13 +226,11 @@ not stack                               # is empty
 stack = []
 
 for x in arr:
-    if stack and ...:                   # x resolves stack[-1]
-        stack.pop()
+    if stack and ...:                   # x and stack[-1] match
+        stack.pop()                     # remove the pair
     else:
-        stack.append(x)
+        stack.append(x)                 # x has no match yet
 ```
-
-**Valid Parentheses:** push openers; pop when `x` closes `stack[-1]`; valid if the stack ends empty.
 
 ## DFS :: Depth-First Search
 
