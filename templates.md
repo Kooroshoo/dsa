@@ -91,15 +91,15 @@ for x in arr:
 **Time:** $O(n)$ · **Space:** $O(n)$
 
 ```python
-prefix = [0] * (len(arr) + 1)
+prefix = [0]
 
-for i, x in enumerate(arr):
-    prefix[i + 1] = prefix[i] + x       # sum of arr[:i + 1]
+for x in arr:
+    prefix.append(prefix[-1] + x)       # running total
 
-total = prefix[j] - prefix[i]           # sum of arr[i:j]
+prefix[j] - prefix[i]                   # sum of arr[i:j]
 ```
 
-**Note:** Store prefix sums in a hash map to count subarrays with a target sum.
+**Note:** Add a hash map to count subarrays with a target sum.
 
 ## Two Pointers
 
