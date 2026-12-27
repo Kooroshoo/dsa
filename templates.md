@@ -313,19 +313,21 @@ for x in arr:
 
 ## Monotonic :: Monotonic Stack
 
-**Best for:** Finding the next greater or smaller item for each item.
+**Best for:** Finding the next greater or smaller element in an array.
 
 **Time:** $O(n)$ · **Space:** $O(n)$
 
 ```python
-stack = []                              # indexes
+stack = []
 
 for i, x in enumerate(arr):
-    while stack and ...:                # x beats arr[stack[-1]]
+    while stack and x > arr[stack[-1]]: # x is greater
         j = stack.pop()
-        ...                             # x is the answer for j
+        ...                             # answer for arr[j]
     stack.append(i)
 ```
+
+**Note:** For the next smaller, use `<`.
 
 ## DFS :: Depth-First Search
 
