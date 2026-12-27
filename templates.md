@@ -374,6 +374,26 @@ def dfs(node):
 
 **Note:** No `visited` set needed: a tree has no cycles.
 
+## BST :: Binary Search Tree
+
+**Best for:** Searching a binary search tree by going left or right.
+
+**Time:** $O(h)$ · **Space:** $O(1)$ (h = tree height)
+
+```python
+node = root
+
+while node:
+    if target == node.val:              # found
+        return node
+    elif target < node.val:             # go left
+        node = node.left
+    else:
+        node = node.right
+```
+
+**Note:** In-order DFS visits a BST in sorted order.
+
 ## Grid DFS :: Grid Depth-First Search
 
 **Best for:** Visiting every connected cell on a grid.
@@ -470,6 +490,28 @@ def dfs(node):
         dfs(neighbour)
 ```
 
+## Backtracking
+
+**Best for:** Generating every subset, combination or permutation.
+
+**Time:** $O(2^n)$ · **Space:** $O(n)$ (n! for permutations)
+
+```python
+result, path = [], []
+
+def backtrack(i):
+    if ...:                             # path is complete
+        result.append(path[:])
+        return
+
+    for choice in ...:
+        path.append(choice)             # choose
+        backtrack(...)                  # explore
+        path.pop()                      # undo
+```
+
+**Note:** Append `path[:]`, a copy, since `path` keeps changing.
+
 ## BFS :: Breadth-First Search
 
 **Best for:** Exploring one level at a time.
@@ -563,6 +605,35 @@ while queue:
         queue.append((neighbour, steps + 1))
 ```
 
+## Topological Sort
+
+**Best for:** Ordering tasks so each comes after its prerequisites.
+
+**Time:** $O(V + E)$ · **Space:** $O(V + E)$
+
+```python
+graph = {node: [] for node in range(n)}
+indegree = [0] * n
+
+for a, b in edges:                      # a comes before b
+    graph[a].append(b)
+    indegree[b] += 1
+
+queue = deque(node for node in range(n) if indegree[node] == 0)
+order = []
+
+while queue:
+    node = queue.popleft()
+    order.append(node)
+
+    for neighbour in graph[node]:
+        indegree[neighbour] -= 1
+        if indegree[neighbour] == 0:    # all prerequisites done
+            queue.append(neighbour)
+```
+
+**Note:** If `len(order) < n`, there's a cycle.
+
 ## Heap
 
 **Best for:** Fast access to the smallest or largest.
@@ -594,6 +665,49 @@ for x in arr:
 
 **Note:** `heap[0]` is the kth largest. For the k smallest, push `-x`.
 
+## K-way Merge
+
+**Best for:** Merging k sorted lists into one sorted list.
+
+**Time:** $O(N \log k)$ · **Space:** $O(k)$ (N = total items)
+
+```python
+heap = [(arr[0], i, 0) for i, arr in enumerate(lists) if arr]
+heapq.heapify(heap)
+result = []
+
+while heap:
+    val, i, j = heapq.heappop(heap)     # smallest front item
+    result.append(val)
+    if j + 1 < len(lists[i]):           # list i has more
+        heapq.heappush(heap, (lists[i][j + 1], i, j + 1))
+```
+
+**Note:** For linked lists, push `(node.val, i, node)` and move with `.next`.
+
+## Two Heaps
+
+**Best for:** Tracking the median of a changing set of numbers.
+
+**Time:** $O(\log n)$ · **Space:** $O(n)$ (per add)
+
+```python
+small, large = [], []                   # max-heap, min-heap
+
+def add(x):
+    heapq.heappush(small, -x)
+    heapq.heappush(large, -heapq.heappop(small))
+    if len(large) > len(small):         # rebalance
+        heapq.heappush(small, -heapq.heappop(large))
+
+def median():
+    if len(small) > len(large):
+        return -small[0]
+    return (-small[0] + large[0]) / 2
+```
+
+**Note:** `small` holds the lower half, `large` the upper half.
+
 ## DP :: Dynamic Programming
 
 **Best for:** Reusing answers to subproblems.
@@ -623,6 +737,36 @@ dp[0] = ...                             # base case
 
 for i in range(1, n + 1):
     dp[i] = ...                         # from earlier dp values
+```
+
+**Note:** Use bottom-up for large n.
+
+## 2D DP :: 2D Dynamic Programming
+
+**Best for:** Building each answer from previous ones in a table.
+
+**Time:** $O(m \cdot n)$ · **Space:** $O(m \cdot n)$
+
+```python
+memo = {}                               # top-down: recursion + memoization
+
+def dp(r, c):
+    if (r, c) in memo:
+        return memo[r, c]
+    if ...:                             # base case
+        return ...
+
+    memo[r, c] = ...                    # recurse: dp(smaller r, c)
+    return memo[r, c]
+```
+
+```python
+dp = [[0] * cols for _ in range(rows)]  # bottom-up: loop + tabulation
+...                                     # base cases: first row and column
+
+for r in range(1, rows):
+    for c in range(1, cols):
+        dp[r][c] = ...                  # from earlier dp values
 ```
 
 **Note:** Use bottom-up for large n.
