@@ -84,6 +84,23 @@ for x in arr:
     seen[key] = ...
 ```
 
+## Prefix Sum
+
+**Best for:** Finding the sum of any subarray in $O(1)$.
+
+**Time:** $O(n)$ · **Space:** $O(n)$
+
+```python
+prefix = [0] * (len(arr) + 1)
+
+for i, x in enumerate(arr):
+    prefix[i + 1] = prefix[i] + x       # sum of arr[:i + 1]
+
+total = prefix[j] - prefix[i]           # sum of arr[i:j]
+```
+
+**Note:** Store prefix sums in a hash map to count subarrays with a target sum.
+
 ## Two Pointers
 
 **Best for:** Scanning in a single pass.
@@ -120,6 +137,27 @@ for read in range(len(arr)):
         write += 1
 
 return write                            # new length
+```
+
+## Merge
+
+**Best for:** Merging two sorted lists into one sorted list.
+
+**Time:** $O(n + m)$ · **Space:** $O(n + m)$
+
+```python
+i, j = 0, 0
+result = []
+
+while i < len(a) and j < len(b):
+    if a[i] <= b[j]:                    # take the smaller
+        result.append(a[i])
+        i += 1
+    else:
+        result.append(b[j])
+        j += 1
+
+result += a[i:] + b[j:]                 # add what's left
 ```
 
 ## Sliding Window
@@ -203,6 +241,31 @@ while left <= right:
 return ...                              # not found
 ```
 
+## Binary Search on Answer
+
+**Best for:** Finding the smallest or largest value that works.
+
+**Time:** $O(n \log R)$ · **Space:** $O(1)$ (R = range of answers, each check is O(n))
+
+```python
+left, right = ..., ...                  # range of possible answers
+
+while left < right:
+    mid = (left + right) // 2
+    if ...:                             # mid works
+        right = mid                     # try smaller
+    else:
+        left = mid + 1                  # try bigger
+
+return left                             # smallest that works
+```
+
+**Note:** For the largest:
+
+- `mid = (left + right + 1) // 2`
+- `left = mid`
+- `right = mid - 1`
+
 ## Stack
 
 **Best for:** Last-in, first-out processing.
@@ -230,6 +293,22 @@ for x in arr:
         stack.pop()                     # remove the pair
     else:
         stack.append(x)                 # x has no match yet
+```
+
+## Monotonic :: Monotonic Stack
+
+**Best for:** Finding the next greater or smaller item for each item.
+
+**Time:** $O(n)$ · **Space:** $O(n)$
+
+```python
+stack = []                              # indexes
+
+for i, x in enumerate(arr):
+    while stack and ...:                # x beats arr[stack[-1]]
+        j = stack.pop()
+        ...                             # x is the answer for j
+    stack.append(i)
 ```
 
 ## DFS :: Depth-First Search
