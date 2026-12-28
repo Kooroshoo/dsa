@@ -54,6 +54,7 @@ th { font-weight: 600; color: #0f172a; background: #f8fafc; }
 .pattern-problems { display: block; margin-top: 0.2rem; font-size: 0.8rem; white-space: nowrap; }
 .pattern-problems a { color: var(--text-muted); text-decoration: none; margin-right: 0.35rem; }
 .pattern-problems a:hover { color: var(--link-color); text-decoration: underline; }
+.pattern-problems a.marked { color: #eb6468; }
 button {
     background: var(--theme-color);
     color: #1e293b;
