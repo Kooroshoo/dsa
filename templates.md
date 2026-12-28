@@ -87,7 +87,7 @@ for i, x in enumerate(arr):
 
 ## Prefix Sum
 
-**Best for:** Finding the sum of any subarray in $O(1)$.
+**Best for:** Finding the sum of any subarray from running totals.
 
 **Time:** $O(n)$ · **Space:** $O(n)$
 
@@ -99,8 +99,6 @@ for x in arr:
 
 prefix[j] - prefix[i]                   # sum of arr[i:j]
 ```
-
-**Note:** Add a hash map to count subarrays with a target sum.
 
 ## Two Pointers
 
