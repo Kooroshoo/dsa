@@ -71,19 +71,18 @@ for x in arr:
 
 ## Complement
 
-**Best for:** Finding a pair, or a subarray, that adds up to a target.
+**Best for:** Finding a pair that adds up to a target.
 
 **Time:** $O(n)$ · **Space:** $O(n)$
 
 ```python
-seen = {}                               # key -> index or count
+seen = {}                               # value -> index or count
 
-for x in arr:
-    key = ...
-    complement = target - key
+for i, x in enumerate(arr):
+    complement = target - x
     if complement in seen:
         ...                             # complement found
-    seen[key] = ...
+    seen[x] = ...
 ```
 
 ## Prefix Sum
