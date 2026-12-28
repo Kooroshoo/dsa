@@ -44,6 +44,8 @@ for x in arr:
     seen.add(x)
 ```
 
+**Note:** Use a dict instead of a set to store extra info.
+
 ## Frequency
 
 **Best for:** Counting how many of each item, or grouping items that share a key.
