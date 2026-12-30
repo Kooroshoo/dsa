@@ -123,7 +123,7 @@ while left < right:
 
 ## Same Direction
 
-**Best for:** Editing an array in place, moving both pointers forward.
+**Best for:** Editing an array in place with two pointers moving forward.
 
 **Time:** $O(n)$ · **Space:** $O(1)$
 
