@@ -128,14 +128,12 @@ while left < right:
 **Time:** $O(n)$ · **Space:** $O(1)$
 
 ```python
-write = 0
+left = 0
 
-for read in range(len(arr)):
-    if ...:                             # keep arr[read]
-        arr[write] = arr[read]
-        write += 1
-
-return write                            # new length
+for right in range(len(arr)):
+    if ...:                             # keep arr[right]
+        arr[left] = arr[right]
+        left += 1
 ```
 
 ## Sliding Window
